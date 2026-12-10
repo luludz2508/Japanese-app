@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Thư viện bài học tiếng Nhật N4: đọc hiểu, hội thoại và tài liệu luyện tập.">
+  <title>N4 · Góc học tiếng Nhật</title>
+  <style>
+    :root { color-scheme: light dark; --bg:#edf1f8; --paper:#fff; --ink:#1c2b5a; --muted:#596580; --line:#ccd5e5; --accent:#24408f; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 system-ui,-apple-system,"Noto Sans JP",sans-serif; }
+    main { max-width:1000px; margin:auto; padding:clamp(28px,7vw,80px) 24px; }
+    .eyebrow { display:flex; align-items:center; gap:12px; font-weight:650; letter-spacing:.08em; }
+    .stamp { border:2px solid #b7372b; border-radius:7px; padding:3px 9px; color:#b7372b; letter-spacing:0; }
+    h1 { font-size:clamp(2rem,6vw,3.5rem); line-height:1.2; letter-spacing:-.04em; margin:26px 0 16px; }
+    .intro { color:var(--muted); max-width:560px; margin-bottom:38px; }
+    .toolbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; margin-bottom:20px; }
+    label { display:block; font-size:.875rem; font-weight:600; margin-bottom:6px; }
+    .search { width:min(100%,360px); }
+    input { width:100%; font:inherit; color:var(--ink); background:var(--paper); border:1px solid var(--line); border-radius:10px; padding:11px 14px; }
+    input:focus-visible,a:focus-visible { outline:3px solid #be4a32; outline-offset:4px; }
+    #count { color:var(--muted); font-size:.875rem; }
+    .lessons { list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:18px; }
+    .lesson a { display:flex; height:100%; flex-direction:column; gap:14px; background:var(--paper); border:1px solid var(--line); border-top:4px solid var(--accent); border-radius:12px; padding:26px; text-decoration:none; color:inherit; overflow-wrap:anywhere; }
+    .lesson a:hover { border-color:var(--accent); box-shadow:0 6px 22px #1c2b5a12; }
+    .lesson h2 { font-size:1.35rem; line-height:1.4; margin:0; }
+    .lesson p { font-size:.875rem; color:var(--muted); margin:0; }
+    .lesson span { color:var(--accent); font-weight:650; margin-top:auto; }
+    [hidden] { display:none!important; }
+    #empty { color:var(--muted); padding:24px 0; }
+    footer { margin-top:46px; padding-top:20px; border-top:1px solid var(--line); color:var(--muted); font-size:.875rem; }
+    @media(prefers-color-scheme:dark) { :root { --bg:#0d1426; --paper:#172139; --ink:#edf1ff; --muted:#b1bdd6; --line:#344361; --accent:#a8beff; } .stamp { color:#ff9b8d; border-color:#ff9b8d; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="eyebrow"><span class="stamp">N4</span> 日本語の勉強</div>
+      <h1>Góc học tiếng Nhật</h1>
+      <p class="intro">Mỗi ngày một chút tiếng Nhật. Chọn một bài học để luyện đọc, ôn hội thoại và tiếp tục hành trình N4.</p>
+    </header>
+    <section aria-label="Thư viện bài học">
+      <div class="toolbar">
+        <div class="search" id="search-box" hidden>
+          <label for="search">Tìm bài học</label>
+          <input id="search" type="search" placeholder="Tên bài học hoặc tên tệp…" autocomplete="off">
+        </div>
+        <p id="count" role="status"></p>
+      </div>
+      <ul class="lessons" id="lessons">
+        <!-- LESSONS:START -->
+        <li class="lesson"><a href="N4/learningHTML/doc_n4.html"><h2>読解テスト</h2><p>doc_n4.html</p><span>Mở bài học</span></a></li>
+        <li class="lesson"><a href="N4/learningHTML/Ho%CC%A3%CC%82i%20thoa%CC%A3i%20ba%CC%80i%201-3.html"><h2>Hội thoại bài 1–3</h2><p>Hội thoại bài 1-3.html</p><span>Mở bài học</span></a></li>
+        <!-- LESSONS:END -->
+      </ul>
+      <p id="empty" hidden>Không tìm thấy bài học phù hợp. Thử từ khóa khác nhé.</p>
+    </section>
+    <footer>Tài liệu học tập · JLPT N4</footer>
+  </main>
+  <script>
+    const lessons = [...document.querySelectorAll('.lesson')];
+    const search = document.querySelector('#search');
+    const normalize = text => text.normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
+    function filter() {
+      const query = normalize(search.value.trim());
+      let visible = 0;
+      for (const lesson of lessons) {
+        lesson.hidden = !normalize(lesson.textContent).includes(query);
+        if (!lesson.hidden) visible++;
+      }
+      document.querySelector('#count').textContent = `${visible} / ${lessons.length} bài học`;
+      document.querySelector('#empty').hidden = visible !== 0;
+    }
+    document.querySelector('#search-box').hidden = false;
+    search.addEventListener('input', filter);
+    filter();
+  </script>
+</body>
+</html>

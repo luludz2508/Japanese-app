@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hội thoại bài 1–3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, friendly study notebook for a teacher learning Japanese
+   IDEA: a printed textbook page — numbered lesson tabs, speech lines like a script
+   PICTURE: the dialogue itself, large, with speaker chips and ruby text
+   COLOUR and TYPE: washi white, indigo ink, vermilion accent; Zen Maru Gothic + Noto Sans JP
+   LAYOUT: lesson tabs, toggles bar, dialogue cards, then grammar + vocab */
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f1,#141a2e);--card:light-dark(#ffffff,#1c2440);--ink:light-dark(#1f2d5c,#e9ecf6);--mute:light-dark(#5d6688,#a9b0cc);--line:light-dark(#e6e0d0,#2c3657);--red:light-dark(#d8432f,#ff7a63);--a:light-dark(#e8eefc,#26325a);--b:light-dark(#fdeae6,#4a2a2a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1100px;margin:0 auto}
+h1,h2,h3{font-family:"Zen Maru Gothic","Noto Sans JP",sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible+span{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header.band{padding-bottom:12px}
+h1{font-size:clamp(30px,5vw,46px)}
+h1 span{display:block;font-size:.42em;color:var(--mute);margin-top:10px;font-weight:500}
+.note{font-size:13px;color:var(--mute);margin-top:12px;max-width:68ch}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+.tab{min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-weight:700}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:18px;padding:12px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.tg{display:flex;align-items:center;gap:8px;min-height:44px;font-size:15px}
+.tg input{position:absolute;opacity:0}
+.tg span{width:40px;height:24px;border-radius:12px;background:var(--line);position:relative;transition:.2s}
+.tg span::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}
+.tg input:checked+span{background:var(--red)}.tg input:checked+span::after{left:19px}
+select{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+</style>
+<header class="band">
+  <h1>Hội thoại Minna no Nihongo<span>Bài 1 · 2 · 3 — luyện nói theo mẫu câu</span></h1>
+  <p class="note">Các đoạn hội thoại dưới đây được viết mới, bám theo ngữ pháp và từ vựng của từng bài (không phải nguyên văn trong sách). Bấm ▶ để nghe giọng đọc của trình duyệt. <a href="#practice" style="color:var(--red);font-weight:700">→ Luyện nói Việt → Nhật</a></p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="bar">
+    <label class="tg"><input type="checkbox" id="optFuri" checked><span></span>Furigana</label>
+    <label class="tg"><input type="checkbox" id="optRo"><span></span>Romaji</label>
+    <label class="tg"><input type="checkbox" id="optVi" checked><span></span>Tiếng Việt</label>
+    <label class="tg">Luyện vai:
+      <select id="optRole"><option value="">Hiện tất cả</option><option value="A">Che vai A</option><option value="B">Che vai B</option></select>
+    </label>
+  </div>
+</header>
+
+<style>
+.dlg{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,32px);margin-bottom:22px;box-shadow:0 1px 0 var(--line)}
+.dh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.dh h2{font-size:clamp(22px,3vw,28px)}
+.dh p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.play{min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--red);background:transparent;color:var(--red);font-weight:700;white-space:nowrap}
+.ln{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:start;padding:12px 0;border-top:1px dashed var(--line)}
+.who{font-weight:700;font-size:14px;padding:4px 10px;border-radius:8px;white-space:nowrap;margin-top:6px}
+.A .who{background:var(--a)}.B .who{background:var(--b)}
+.jp{font-size:clamp(19px,2.4vw,23px);line-height:2.1}
+rt{font-size:.5em;color:var(--mute)}
+.ro{font-size:14px;color:var(--mute);font-style:italic}
+.vi{font-size:15px}
+.hide-furi rt{display:none}.hide-furi .jp{line-height:1.6}
+.hide-ro .ro,.hide-vi .vi{display:none}
+.say{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font-size:15px}
+.say.on,.play.on{background:var(--red);color:#fff;border-color:var(--red)}
+.cover{display:none;min-height:44px;padding:6px 14px;border-radius:10px;border:2px dashed var(--line);background:transparent;color:var(--mute);font-size:15px;text-align:start}
+.masked .jp,.masked .ro{display:none}.masked .cover{display:block}
+.stage{font-size:14px;color:var(--mute);padding:8px 0;border-top:1px dashed var(--line)}
+@media(max-width:600px){.ln{grid-template-columns:minmax(0,1fr) auto}.who{grid-column:1/-1;justify-self:start;margin:0}}
+</style>
+<main class="band" style="padding-top:8px" id="dialogs"></main>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,28px)}
+.box h3{font-size:22px;margin-bottom:12px}
+.gr{padding:12px 0;border-top:1px dashed var(--line)}
+.gr b{font-family:"Noto Sans JP";font-size:18px;color:var(--red)}
+.gr p{margin:4px 0 0;font-size:15px}
+.gr .ex{font-size:16px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{padding:8px 6px;border-top:1px dashed var(--line);text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:500;border-top:0}
+td:first-child{font-size:17px;white-space:nowrap}
+</style>
+<section class="band" style="padding-top:0"><div class="two" id="study"></div></section>
+
+<style>
+.pr h2{font-size:clamp(24px,3.4vw,32px)}
+.pr>p{color:var(--mute);margin:8px 0 16px;max-width:68ch}
+.pctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:500}
+.score{font-size:15px;color:var(--mute);margin-left:auto}
+.q{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:12px;align-items:start;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
+.q .no{font-weight:700;color:var(--red);font-size:15px;padding-top:2px}
+.q .qv{font-size:17px;font-weight:500}
+.q .tag{font-size:12px;color:var(--mute)}
+.q .ans{display:none;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.q.open .ans{display:block}
+.q .ans .ro{display:block}
+.q .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.q.done{border-color:var(--red)}
+@media(max-width:600px){.q{grid-template-columns:minmax(0,1fr)}.q .no{display:none}.q .acts{justify-content:flex-start}}
+</style>
+<section class="band pr" style="padding-top:0" id="practice">
+  <h2>Luyện nói: Việt → Nhật</h2>
+  <p>Đọc câu tiếng Việt, tự nói bằng tiếng Nhật, rồi bấm “Đáp án” để kiểm tra. Bấm ✓ khi bạn nói đúng.</p>
+  <div class="pctl">
+    <select id="pScope" aria-label="Phạm vi"><option value="cur">Bài đang chọn</option><option value="all">Cả 3 bài</option></select>
+    <button class="btn" id="pShuffle" type="button">🔀 Trộn câu</button>
+    <button class="btn" id="pOpen" type="button">Hiện tất cả đáp án</button>
+    <button class="btn" id="pReset" type="button">Làm lại</button>
+    <span class="score" id="pScore"></span>
+  </div>
+  <div id="pList"></div>
+</section>
+
+<script>
+{
+const L=[
+{n:1,title:"Bài 1 · はじめまして",
+ grammar:[
+  ["N1 は N2 です","N1 là N2.","わたしは{教師|きょうし}です。"],
+  ["N1 は N2 じゃありません","N1 không phải là N2.","{木村|きむら}さんは{先生|せんせい}じゃありません。"],
+  ["S か","Câu hỏi: thêm か vào cuối câu.","{木村|きむら}さんは{学生|がくせい}ですか。"],
+  ["N も","Cũng (thay cho は).","わたしも{教師|きょうし}です。"],
+  ["N1 の N2","N2 thuộc về / của N1.","さくら{大学|だいがく}の{学生|がくせい}"],
+  ["〜さん / {何歳|なんさい}","Gọi tên người khác lịch sự; hỏi tuổi.","{木村|きむら}さんは{何歳|なんさい}ですか。"]],
+ vocab:[["わたし","watashi","tôi"],["あの{方|かた}","ano kata","vị kia"],["どなた","donata","ai (lịch sự)"],["{教師|きょうし}","kyōshi","giáo viên"],["{学生|がくせい}","gakusei","sinh viên"],["{大学|だいがく}","daigaku","trường đại học"],["{何歳|なんさい}","nansai","mấy tuổi"],["はじめまして","hajimemashite","rất hân hạnh"]],
+ d:[
+ {t:"Lần đầu gặp mặt",s:"Buổi giao lưu giáo viên. A: Tanaka · B: Bình",lines:[
+  ["A","{田中|たなか}","はじめまして。{田中|たなか}です。","Hajimemashite. Tanaka desu.","Rất hân hạnh. Tôi là Tanaka."],
+  ["A","{田中|たなか}","どうぞよろしくお{願|ねが}いします。","Dōzo yoroshiku onegaishimasu.","Rất mong được giúp đỡ."],
+  ["B","ビン","はじめまして。グエン・ビンです。","Hajimemashite. Guen Bin desu.","Rất hân hạnh. Tôi là Nguyễn Bình."],
+  ["B","ビン","ベトナムから{来|き}ました。{英語|えいご}の{教師|きょうし}です。","Betonamu kara kimashita. Eigo no kyōshi desu.","Tôi đến từ Việt Nam. Tôi là giáo viên tiếng Anh."],
+  ["A","{田中|たなか}","そうですか。わたしも{教師|きょうし}です。","Sō desu ka. Watashi mo kyōshi desu.","Thế à. Tôi cũng là giáo viên."],
+  ["B","ビン","そうですか。どうぞよろしくお{願|ねが}いします。","Sō desu ka. Dōzo yoroshiku onegaishimasu.","Vậy à. Rất mong được anh giúp đỡ."]]},
+ {t:"Vị kia là ai?",s:"A: Bình · B: Tanaka",lines:[
+  ["A","ビン","{田中|たなか}さん、あの{方|かた}はどなたですか。","Tanaka-san, ano kata wa donata desu ka.","Anh Tanaka, vị kia là ai vậy?"],
+  ["B","{田中|たなか}","{木村|きむら}さんです。さくら{大学|だいがく}の{学生|がくせい}です。","Kimura-san desu. Sakura daigaku no gakusei desu.","Là chị Kimura. Sinh viên trường Đại học Sakura."],
+  ["A","ビン","{木村|きむら}さんも{先生|せんせい}ですか。","Kimura-san mo sensei desu ka.","Chị Kimura cũng là giáo viên à?"],
+  ["B","{田中|たなか}","いいえ、{先生|せんせい}じゃありません。{学生|がくせい}です。","Iie, sensei ja arimasen. Gakusei desu.","Không, không phải giáo viên. Là sinh viên."],
+  ["A","ビン","{木村|きむら}さんは{何歳|なんさい}ですか。","Kimura-san wa nansai desu ka.","Chị Kimura bao nhiêu tuổi?"],
+  ["B","{田中|たなか}","{19歳|じゅうきゅうさい}です。","Jūkyū-sai desu.","19 tuổi."]]}]},
+{n:2,title:"Bài 2 · これは何ですか",
+ grammar:[
+  ["これ / それ / あれ","Cái này (gần tôi) / cái đó (gần bạn) / cái kia (xa cả hai).","それは{辞書|じしょ}です。"],
+  ["この / その / あの + N","Đứng trước danh từ: N này / đó / kia.","この{傘|かさ}はビンさんのですか。"],
+  ["{何|なん}の N","N về cái gì (nội dung).","{何|なん}の{辞書|じしょ}ですか。"],
+  ["だれの N / N の","Của ai; の thay cho danh từ đã nói.","{木村|きむら}さんのです。"],
+  ["そうです / ちがいます","Trả lời đúng / không đúng.","はい、そうです。"]],
+ vocab:[["{辞書|じしょ}","jisho","từ điển"],["{傘|かさ}","kasa","ô, dù"],["{本|ほん}","hon","sách"],["{雑誌|ざっし}","zasshi","tạp chí"],["だれ","dare","ai"],["あのう","anō","à, ừm (ngập ngừng)"],["そうですか","sō desu ka","thế à"],["ありがとうございます","arigatō gozaimasu","cảm ơn"]],
+ d:[
+ {t:"Đây là cái gì?",s:"Trong lớp học. A: Bình · B: Tanaka",lines:[
+  ["A","ビン","{田中|たなか}さん、これは{何|なん}ですか。","Tanaka-san, kore wa nan desu ka.","Anh Tanaka, cái này là cái gì?"],
+  ["B","{田中|たなか}","それは{辞書|じしょ}です。","Sore wa jisho desu.","Đó là quyển từ điển."],
+  ["A","ビン","{何|なん}の{辞書|じしょ}ですか。","Nan no jisho desu ka.","Từ điển gì vậy?"],
+  ["B","{田中|たなか}","{日本語|にほんご}の{辞書|じしょ}です。","Nihongo no jisho desu.","Từ điển tiếng Nhật."],
+  ["A","ビン","だれの{辞書|じしょ}ですか。","Dare no jisho desu ka.","Từ điển của ai vậy?"],
+  ["B","{田中|たなか}","{木村|きむら}さんのです。","Kimura-san no desu.","Của chị Kimura."],
+  ["A","ビン","じゃ、あれも{木村|きむら}さんの{本|ほん}ですか。","Ja, are mo Kimura-san no hon desu ka.","Vậy kia cũng là sách của chị Kimura à?"],
+  ["B","{田中|たなか}","いいえ、ちがいます。あれはわたしの{雑誌|ざっし}です。","Iie, chigaimasu. Are wa watashi no zasshi desu.","Không phải. Kia là tạp chí của tôi."]]},
+ {t:"Chiếc ô của ai?",s:"Cuối giờ học. A: Kimura · B: Bình",lines:[
+  ["A","{木村|きむら}","あのう、この{傘|かさ}はビンさんのですか。","Anō, kono kasa wa Bin-san no desu ka.","À… chiếc ô này là của anh Bình phải không?"],
+  ["B","ビン","いいえ、わたしのじゃありません。","Iie, watashi no ja arimasen.","Không, không phải của tôi."],
+  ["A","{木村|きむら}","そうですか。じゃ、だれのですか。","Sō desu ka. Ja, dare no desu ka.","Vậy à. Thế thì của ai nhỉ?"],
+  ["B","ビン","{田中|たなか}さんのです。","Tanaka-san no desu.","Của anh Tanaka."],
+  ["A","{木村|きむら}","じゃ、あの{傘|かさ}はビンさんのですか。","Ja, ano kasa wa Bin-san no desu ka.","Vậy chiếc ô kia là của anh Bình à?"],
+  ["B","ビン","はい、そうです。ありがとうございます。","Hai, sō desu. Arigatō gozaimasu.","Vâng, đúng rồi. Cảm ơn chị."]]}]},
+{n:3,title:"Bài 3 · ここはどこですか",
+ grammar:[
+  ["ここ / そこ / あそこ","Chỗ này / chỗ đó / chỗ kia.","トイレはあそこです。"],
+  ["こちら / そちら / あちら","Cách nói lịch sự của ここ / そこ / あそこ.","エレベーターはあちらです。"],
+  ["N は どこ / どちら ですか","Hỏi vị trí: N ở đâu?","{会議室|かいぎしつ}はどこですか。"],
+  ["どこの N","N của nước nào / hãng nào.","これはどこの{時計|とけい}ですか。"],
+  ["いくらですか","Hỏi giá tiền.","この{時計|とけい}はいくらですか。"],
+  ["N を ください","Cho tôi N (khi mua hàng).","これをください。"]],
+ vocab:[["{会議室|かいぎしつ}","kaigishitsu","phòng họp"],["{受付|うけつけ}","uketsuke","quầy lễ tân"],["エレベーター","erebētā","thang máy"],["〜{階|かい}","~kai","tầng ~"],["{売|う}り{場|ば}","uriba","quầy bán"],["{時計|とけい}","tokei","đồng hồ"],["〜{円|えん}","~en","~ yên"],["{見|み}せてください","misete kudasai","cho tôi xem"]],
+ d:[
+ {t:"Phòng họp ở đâu?",s:"Tại quầy lễ tân. A: Bình · B: Lễ tân",lines:[
+  ["A","ビン","すみません。{会議室|かいぎしつ}はどこですか。","Sumimasen. Kaigishitsu wa doko desu ka.","Xin lỗi. Phòng họp ở đâu ạ?"],
+  ["B","{受付|うけつけ}","{3階|さんがい}です。","Sangai desu.","Ở tầng 3 ạ."],
+  ["A","ビン","エレベーターはどちらですか。","Erebētā wa dochira desu ka.","Thang máy ở phía nào ạ?"],
+  ["B","{受付|うけつけ}","あちらです。","Achira desu.","Ở phía kia ạ."],
+  ["A","ビン","トイレもあちらですか。","Toire mo achira desu ka.","Nhà vệ sinh cũng ở phía kia ạ?"],
+  ["B","{受付|うけつけ}","いいえ、トイレはそこです。","Iie, toire wa soko desu.","Không, nhà vệ sinh ở ngay chỗ đó."],
+  ["A","ビン","どうも。","Dōmo.","Cảm ơn."]]},
+ {t:"Mua đồng hồ",s:"Ở trung tâm thương mại. A: Bình · B: Nhân viên",lines:[
+  ["A","ビン","すみません。{時計|とけい}{売|う}り{場|ば}はどこですか。","Sumimasen. Tokei uriba wa doko desu ka.","Xin lỗi. Quầy đồng hồ ở đâu ạ?"],
+  ["B","{店員|てんいん}","{2階|にかい}でございます。","Nikai de gozaimasu.","Dạ, ở tầng 2 ạ."],
+  [null,"","","","(Ở tầng 2)"],
+  ["A","ビン","すみません。その{時計|とけい}を{見|み}せてください。","Sumimasen. Sono tokei o misete kudasai.","Xin lỗi, cho tôi xem chiếc đồng hồ đó."],
+  ["B","{店員|てんいん}","はい、どうぞ。","Hai, dōzo.","Vâng, mời anh."],
+  ["A","ビン","これはどこの{時計|とけい}ですか。","Kore wa doko no tokei desu ka.","Đây là đồng hồ của nước nào vậy?"],
+  ["B","{店員|てんいん}","{日本|にほん}の{時計|とけい}です。","Nihon no tokei desu.","Là đồng hồ Nhật Bản."],
+  ["A","ビン","いくらですか。","Ikura desu ka.","Bao nhiêu tiền ạ?"],
+  ["B","{店員|てんいん}","{18,000円|いちまんはっせんえん}です。","Ichiman hassen en desu.","18.000 yên ạ."],
+  ["A","ビン","じゃ、これをください。","Ja, kore o kudasai.","Vậy cho tôi cái này."]]}]}
+];
+
+const ruby=s=>s.replace(/\{([^|}]+)\|([^}]+)\}/g,'<ruby>$1<rt>$2</rt></ruby>');
+const kana=s=>s.replace(/\{([^|}]+)\|([^}]+)\}/g,'$2');
+const $=id=>document.getElementById(id);
+const hasTTS='speechSynthesis' in window;
+let cur=0,queue=[],playingBtn=null;
+
+$('tabs').innerHTML=L.map((l,i)=>`<button class="tab" role="tab" data-i="${i}" aria-selected="${i===0}">Bài ${l.n}</button>`).join('');
+
+function render(){
+  const l=L[cur];
+  $('dialogs').innerHTML=l.d.map((d,di)=>`
+   <article class="dlg">
+    <div class="dh"><div><h2>${l.title.split('·')[0]}· Hội thoại ${di+1}: ${d.t}</h2><p>${d.s}</p></div>
+     ${hasTTS?`<button class="play" data-d="${di}">▶ Nghe cả đoạn</button>`:''}</div>
+    ${d.lines.map((x,li)=>x[0]?`
+     <div class="ln ${x[0]}" data-role="${x[0]}">
+      <span class="who">${x[0]} · ${ruby(x[1])}</span>
+      <div><button class="cover" type="button">Đến lượt bạn nói — bấm để xem</button>
+       <div class="jp">${ruby(x[2])}</div><div class="ro">${x[3]}</div><div class="vi">${x[4]}</div></div>
+      ${hasTTS?`<button class="say" aria-label="Nghe câu này" data-d="${di}" data-l="${li}">▶</button>`:'<span></span>'}
+     </div>`:`<div class="stage">${x[4]}</div>`).join('')}
+   </article>`).join('');
+  $('study').innerHTML=`
+   <div class="box"><h3>Ngữ pháp ${l.title.split('·')[0]}</h3>
+    ${l.grammar.map(g=>`<div class="gr"><b>${g[0]}</b><p>${g[1]}</p><p class="ex jp">${ruby(g[2])}</p></div>`).join('')}</div>
+   <div class="box"><h3>Từ vựng trong hội thoại</h3>
+    <table><thead><tr><th>Từ</th><th>Romaji</th><th>Nghĩa</th></tr></thead><tbody>
+    ${l.vocab.map(v=>`<tr><td class="jp">${ruby(v[0])}</td><td class="ro" style="display:table-cell">${v[1]}</td><td>${v[2]}</td></tr>`).join('')}
+    </tbody></table></div>`;
+  buildPractice(false);
+  applyOpts();
+}
+
+let pItems=[],pDone=new Set(),allOpen=false;
+function buildPractice(shuffle){
+  const scope=$('pScope').value;
+  const src=scope==='all'?L:[L[cur]];
+  pItems=[];
+  src.forEach(l=>l.d.forEach((d,di)=>d.lines.forEach(x=>{if(x[0])pItems.push({vi:x[4],jp:x[2],ro:x[3],tag:`Bài ${l.n} · HT ${di+1}: ${d.t}`})})));
+  if(shuffle)for(let i=pItems.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pItems[i],pItems[j]]=[pItems[j],pItems[i]]}
+  pDone=new Set();allOpen=false;$('pOpen').textContent='Hiện tất cả đáp án';
+  $('pList').innerHTML=pItems.map((p,i)=>`
+   <div class="q" data-i="${i}">
+    <span class="no">${i+1}</span>
+    <div><div class="qv">${p.vi}</div><div class="tag">${p.tag}</div>
+     <div class="ans"><div class="jp">${ruby(p.jp)}</div><span class="ro">${p.ro}</span></div></div>
+    <div class="acts">
+     <button class="btn pa" type="button">Đáp án</button>
+     ${hasTTS?`<button class="say ps" type="button" aria-label="Nghe đáp án">▶</button>`:''}
+     <button class="btn pk" type="button" aria-label="Đánh dấu đã nói đúng">✓</button>
+    </div>
+   </div>`).join('');
+  score();
+}
+function score(){$('pScore').textContent=`Đã nói đúng: ${pDone.size} / ${pItems.length}`}
+
+function applyOpts(){
+  const b=document.body;
+  b.classList.toggle('hide-furi',!$('optFuri').checked);
+  b.classList.toggle('hide-ro',!$('optRo').checked);
+  b.classList.toggle('hide-vi',!$('optVi').checked);
+  const r=$('optRole').value;
+  document.querySelectorAll('.ln').forEach(n=>n.classList.toggle('masked',!!r&&n.dataset.role===r));
+  try{localStorage.setItem('mnn13',JSON.stringify({f:$('optFuri').checked,r:$('optRo').checked,v:$('optVi').checked,cur}))}catch(e){}
+}
+
+function stop(){if(!hasTTS)return;speechSynthesis.cancel();queue=[];document.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));playingBtn=null}
+function speakNext(){
+  const item=queue.shift();
+  document.querySelectorAll('.say.on').forEach(x=>x.classList.remove('on'));
+  if(!item){if(playingBtn)playingBtn.classList.remove('on');playingBtn=null;return}
+  const u=new SpeechSynthesisUtterance(kana(item.text));
+  u.lang='ja-JP';u.rate=.85;
+  const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith('ja'));if(v)u.voice=v;
+  if(item.btn)item.btn.classList.add('on');
+  u.onend=speakNext;u.onerror=speakNext;
+  speechSynthesis.speak(u);
+}
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  const q=t.closest('.q');
+  if(q){
+    const p=pItems[+q.dataset.i];
+    if(t.classList.contains('pa')){const o=q.classList.toggle('open');t.textContent=o?'Ẩn':'Đáp án';return}
+    if(t.classList.contains('pk')){const i=+q.dataset.i;pDone.has(i)?pDone.delete(i):pDone.add(i);q.classList.toggle('done',pDone.has(i));score();return}
+    if(t.classList.contains('ps')){const was=t.classList.contains('on');stop();if(was)return;try{queue=[{text:p.jp,btn:t}];speakNext()}catch(err){}return}
+  }
+  if(t.id==='pShuffle'){buildPractice(true);return}
+  if(t.id==='pReset'){buildPractice(false);return}
+  if(t.id==='pOpen'){allOpen=!allOpen;document.querySelectorAll('.q').forEach(x=>{x.classList.toggle('open',allOpen);x.querySelector('.pa').textContent=allOpen?'Ẩn':'Đáp án'});t.textContent=allOpen?'Ẩn tất cả đáp án':'Hiện tất cả đáp án';return}
+  if(t.classList.contains('tab')){stop();cur=+t.dataset.i;document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));render();return}
+  if(t.classList.contains('cover')){t.closest('.ln').classList.remove('masked');return}
+  if(t.classList.contains('say')){
+    const was=t.classList.contains('on');stop();if(was)return;
+    const x=L[cur].d[+t.dataset.d].lines[+t.dataset.l];
+    try{queue=[{text:x[2],btn:t}];speakNext()}catch(err){}
+    return}
+  if(t.classList.contains('play')){
+    const was=t.classList.contains('on');stop();if(was)return;
+    const di=+t.dataset.d;playingBtn=t;t.classList.add('on');t.textContent='■ Dừng';
+    const art=t.closest('.dlg');
+    queue=L[cur].d[di].lines.map((x,li)=>x[0]?{text:x[2],btn:art.querySelector(`.say[data-l="${li}"]`)}:null).filter(Boolean);
+    queue.push({text:'',btn:null});
+    try{speakNext()}catch(err){}
+    const reset=setInterval(()=>{if(!t.classList.contains('on')){t.textContent='▶ Nghe cả đoạn';clearInterval(reset)}},300);
+  }
+});
+['optFuri','optRo','optVi','optRole'].forEach(id=>$(id).addEventListener('change',applyOpts));
+$('pScope').addEventListener('change',()=>buildPractice(false));
+
+try{const s=JSON.parse(localStorage.getItem('mnn13')||'null');if(s){$('optFuri').checked=s.f;$('optRo').checked=s.r;$('optVi').checked=s.v;cur=s.cur||0;document.querySelectorAll('.tab').forEach((x,i)=>x.setAttribute('aria-selected',i===cur))}}catch(e){}
+render();
+}
+</script>
+</body>
+</html>

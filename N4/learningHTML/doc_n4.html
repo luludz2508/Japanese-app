@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>読解テスト</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: friendly Japanese classroom textbook, calm and orderly
+IDEA: a page from a Japanese reading textbook with a teacher's hanko and red pen
+PICTURE: the reading sheet itself: 本文 card, a 便箋 letter, 問い with circled choices
+COLOUR and TYPE: 藍 indigo ink on white sheets over a pale blue-grey desk, 朱 vermilion accent; Klee One (textbook kana) + Be Vietnam Pro
+LAYOUT: header band with hanko, tool pills, sheet, question; panels open to a second column
+*/
+:root{color-scheme:light dark;--bg:light-dark(#eef0f5,#0d1220);--paper:light-dark(#ffffff,#151b2e);--ink:light-dark(#1c2b5a,#e6eaf6);--mute:light-dark(#5d6688,#9fa8c6);--line:light-dark(#d9dde9,#2a3352);--red:light-dark(#cf3f2e,#ff7a66);--sheet:light-dark(#fbfaf6,#121829);--okbg:light-dark(#e6f4ea,#14301f);--ok:light-dark(#1d6b38,#7fd49b);--badbg:light-dark(#fdecea,#3a1714);--accent:light-dark(#24408f,#9db2ff);--hl:light-dark(#fff1b8,#4a3f12);--hlb:light-dark(#b07a00,#f2c94c);--vb:light-dark(#dceaff,#14284d);--vt:light-dark(#1450b8,#8fb8ff);--mb:light-dark(#fde2df,#3d1613);--mt:light-dark(#b3261e,#ff8a80);--nb:light-dark(#ffe8cc,#3d2610);--nt:light-dark(#b85c00,#ffb366);--wb:light-dark(#dcf3e1,#123222);--wt:light-dark(#18703a,#7fdc9c);--pb:light-dark(#ffe866,#4a3d00);--pt:light-dark(#6b5200,#ffe066);--cl:light-dark(#7a3fd1,#c39bff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Be Vietnam Pro","Klee One",sans-serif;overflow-x:clip}
+.jpf,.passage,.q,.opts,.inst,.al .jp,.vt td:first-child,.vt td:nth-child(2),.gram b,h1{font-family:"Klee One","Be Vietnam Pro","Hiragino Mincho ProN",serif}
+.wrap{max-width:780px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,14px)}
+.head{display:flex;align-items:center;gap:16px;margin-bottom:14px}
+.hanko{flex:none;width:58px;height:58px;display:grid;place-items:center;border:3px solid var(--red);color:var(--red);border-radius:8px;font:600 21px/1 "Klee One",serif;writing-mode:vertical-rl;letter-spacing:2px;transform:rotate(-6deg)}
+h1{font-size:clamp(28px,4.4vw,40px);line-height:1.05;margin:0;font-weight:600;letter-spacing:.02em}
+.sub{margin:4px 0 0;color:var(--mute);font-size:14px}
+.inst{color:var(--ink);font-size:16px;margin:0 0 18px;line-height:2;background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--ink);padding:10px 16px;border-radius:0 10px 10px 0}
+rt{font-size:.52em;color:var(--mute);font-family:"Klee One",sans-serif}
+.passage{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:clamp(22px,3.5vw,34px) clamp(18px,3.5vw,34px) clamp(16px,3vw,26px);font-size:19px;line-height:2.3;box-shadow:0 1px 0 var(--line),0 10px 24px -18px rgba(20,30,70,.35)}
+.passage::before{display:none;content:"";position:absolute;top:-13px;left:22px;background:var(--ink);color:var(--paper);font:600 14px/1 "Klee One",serif;padding:6px 12px;border-radius:6px;letter-spacing:.1em}
+.passage p{margin:0 0 14px}
+.letter{position:relative;background:var(--sheet);border:1px solid var(--line);border-top:4px solid var(--red);border-radius:4px;padding:clamp(14px,3vw,22px) clamp(16px,3vw,28px)}
+.letter p{margin:0}
+.sign{text-align:right;margin:8px 0 0}
+.q{margin:30px 0 12px;font-weight:600;font-size:20px;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;line-height:2.2}
+.q .box{flex:none;background:var(--ink);color:var(--paper);padding:2px 12px;border-radius:6px;font-size:16px;line-height:1.6;letter-spacing:.1em}
+.opts{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:18px}
+.opt{display:flex;align-items:center;gap:14px;min-height:56px;padding:8px 16px;background:var(--paper);border:1px solid var(--line);border-radius:12px;cursor:pointer;transition:border-color .15s,background .15s;line-height:2.1}
+.opt:hover{border-color:var(--ink)}
+.opt input{position:absolute;opacity:0;width:1px;height:1px}
+.opt .num{flex:none;display:grid;place-items:center;width:32px;height:32px;border:2px solid var(--ink);border-radius:50%;font:600 16px/1 "Be Vietnam Pro",sans-serif}
+.opt:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.opt:has(input:checked) .num{background:var(--ink);color:var(--paper)}
+.opt.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.opt.ok .num{border-color:var(--ok);background:var(--ok);color:var(--paper)}
+.opt.bad{background:var(--badbg);border-color:var(--red);color:var(--red)}
+.opt.bad .num{border-color:var(--red);background:var(--red);color:var(--paper)}
+.opt:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:20px}
+button{font:500 15px/1 "Be Vietnam Pro",sans-serif;min-height:44px;padding:0 20px;border-radius:999px;cursor:pointer;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);display:inline-flex;align-items:center;gap:8px}
+button.ghost{background:var(--paper);color:var(--ink);border-color:var(--line)}
+button.ghost:hover{border-color:var(--ink)}
+button .k{font:600 15px/1 "Klee One",serif;color:var(--red)}
+button[aria-pressed=true] .k,button.act .k{color:inherit}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.warn{color:var(--red);font-size:14px;min-height:1.4em;margin-top:8px}
+.result{display:none;margin-top:22px;padding:16px 20px;border:1px solid var(--line);border-left:5px solid var(--red);border-radius:0 12px 12px 0;background:var(--paper);font-size:16px;line-height:1.8}
+.result b{color:var(--red)}
+.mark{display:inline-grid;place-items:center;width:46px;height:46px;border:3px solid var(--red);border-radius:50%;font:600 24px/1 "Klee One",serif;color:var(--red);margin-right:10px;vertical-align:middle;animation:pop .35s ease-out}
+@keyframes pop{from{transform:scale(.4) rotate(-20deg);opacity:0}to{transform:none;opacity:1}}
+.tools{display:flex;justify-content:flex-end;margin:0 0 10px}
+.sl{display:none;font-style:normal;color:var(--red);font-weight:700;font-size:1.15em;-webkit-text-stroke:1.2px var(--red);margin:0 .35em}
+.split .sl{display:inline}
+.hl .g{background:var(--hl);border-bottom:2px solid var(--hlb);border-radius:4px;padding:0 3px;margin:0 3px}
+.hl .g::after{content:attr(data-n);font-size:11px;font-weight:700;color:var(--hlb);vertical-align:super;margin-left:1px}
+#split[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.gram{display:none;margin-top:18px;border:1px solid var(--line);border-radius:10px;padding:14px 20px;background:var(--paper)}
+#duo.two{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:start}
+#duo.two .lcol{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+#duo.two .rcol>.gram:first-of-type,#duo.two .rcol>.gram.on:first-child{margin-top:0}
+#duo.two .rcol .gram.on{margin-top:0;margin-bottom:16px}
+main.wide{max-width:1280px}
+@media(max-width:860px){#duo.two{display:block}#duo.two .lcol{position:static;max-height:none;overflow:visible}#duo.two .rcol .gram.on{margin-top:18px;margin-bottom:0}main.wide{max-width:760px}}
+.tr{display:none;font-size:15px;line-height:1.6;color:var(--accent);background:var(--paper);border-left:3px solid var(--accent);padding:4px 10px;margin:4px 0 10px;border-radius:0;font-family:system-ui,sans-serif}
+.trn .tr{display:block}
+.trbar{margin-top:10px}
+#trbtn[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.gram.on{display:block}
+.tools{gap:10px;flex-wrap:wrap}
+.vt{width:100%;border-collapse:collapse;font-size:15px;line-height:1.6}
+.vt th{text-align:left;font-weight:500;color:var(--mute);font-size:13px;border-bottom:1px solid var(--line);padding:4px 8px}
+.vt td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.vt td:first-child{font-weight:700;white-space:nowrap}
+.vt td:nth-child(2){color:var(--mute);white-space:nowrap}
+.vt tr:last-child td{border-bottom:0}
+.an-v .v,.an-vm .vm,#anal .vm,.an-nm .nm,.an-n .n,.an-p .p,#anal .v,#anal .nm,#anal .n,#anal .p{border-radius:4px;padding:1px 4px;margin:0 3px;font-weight:700}
+.g .v{margin-left:0}
+.an-v .v,#anal .v{background:var(--vb);color:var(--vt)}
+.an-vm .vm,#anal .vm{background:var(--wb);color:var(--wt)}
+.an-nm .nm,#anal .nm{background:var(--mb);color:var(--mt)}
+.an-n .n,#anal .n{background:var(--nb);color:var(--nt)}
+.an-p .p,#anal .p{background:var(--pb);color:var(--pt)}
+.an-cl .cl,#anal .cl{display:inline-block;vertical-align:baseline!important;border:2.5px solid var(--cl);border-radius:8px;padding:8px 8px 4px;margin:4px 4px;line-height:1.9}
+.leg{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:14px;margin:0 0 10px}
+.leg .plain{color:var(--mute)}
+.al{margin:0;padding-left:1.6em}
+.al li{margin:0 0 14px;padding-bottom:12px;border-bottom:1px dashed var(--line)}
+.al li:last-child{border-bottom:0;margin-bottom:0}
+.al .jp{font-size:18px;line-height:2.2}
+.al .vn{font-size:14.5px;color:var(--ink);line-height:1.7;margin:4px 0 0}
+.al .vn em{font-style:normal;color:var(--mute)}
+#abtn[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.dd{position:relative}
+.menu{display:none;position:absolute;right:0;top:calc(100% + 6px);z-index:5;min-width:230px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.menu.open{display:block}
+.menu label{display:flex;align-items:center;gap:10px;min-height:42px;padding:0 10px;border-radius:6px;cursor:pointer;font-size:15px}
+.menu label:hover{background:var(--paper)}
+.menu input{width:18px;height:18px;accent-color:var(--accent)}
+.menu hr{border:0;border-top:1px solid var(--line);margin:6px 4px}
+.sw{width:14px;height:14px;border-radius:3px;flex:none}
+.sw.vm{background:var(--wb);border:2px solid var(--wt)}.sw.nm{background:var(--mb);border:2px solid var(--mt)}.sw.n{background:var(--nb);border:2px solid var(--nt)}.sw.v{background:var(--vb);border:2px solid var(--vt)}.sw.p{background:var(--pb);border:2px solid var(--pt)}.sw.cl{border:2.5px solid var(--cl)}
+#abtn.act{background:var(--ink);color:var(--bg)}
+#vbtn[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+#glbtn[aria-pressed=true]{background:var(--hlb);border-color:var(--hlb);color:#fff}
+.gram h2{font-size:17px;margin:0 0 6px}
+.gram ol{margin:0;padding-left:1.6em;font-size:15px;line-height:1.7}
+.gram li{margin:6px 0}
+.gram b{color:var(--hlb)}
+.gram{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 22px}
+.gram h2{display:flex;align-items:baseline;gap:10px;font-size:17px;font-weight:600;margin:0 0 10px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.jh{font:600 20px/1 "Klee One",serif;color:var(--red)}
+.gram b{font-weight:600}
+.tools{justify-content:flex-start;gap:8px;margin:0 0 26px}
+.tr{font-family:"Be Vietnam Pro",sans-serif;font-size:15px;line-height:1.6;color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,transparent);border-left:3px solid var(--accent);padding:5px 12px;margin:2px 0 10px;border-radius:0 6px 6px 0}
+.opt .tr{margin:2px 0 4px}
+.menu{border-radius:14px}
+#split[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+#trbtn[aria-pressed=true],#vbtn[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+#abtn.act{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.vt th{font-family:"Be Vietnam Pro",sans-serif}
+.vt td:first-child{font-size:17px}
+#duo.two .lcol{padding-top:14px}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes drop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@keyframes slideIn{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+@keyframes slash{0%{opacity:0;transform:scale(.3) rotate(-25deg)}70%{transform:scale(1.25)}100%{opacity:1;transform:none}}
+@keyframes menuIn{from{opacity:0;transform:translateY(-6px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes boxIn{from{border-color:transparent;transform:scale(.94)}to{transform:none}}
+.head,.qnav,.inst,.tools,#duo,#qa,.bar{animation:up .55s cubic-bezier(.2,.7,.2,1) both}
+.inst{animation-delay:.06s}.tools{animation-delay:.12s}#duo{animation-delay:.18s}#qa{animation-delay:.26s}.bar{animation-delay:.32s}
+.opts li{animation:up .45s cubic-bezier(.2,.7,.2,1) both}
+.opts li:nth-child(1){animation-delay:.32s}.opts li:nth-child(2){animation-delay:.38s}.opts li:nth-child(3){animation-delay:.44s}.opts li:nth-child(4){animation-delay:.5s}
+.n,.nm,.v,.vm,.p,.g{transition:background-color .35s ease,color .35s ease,border-color .35s ease,margin .25s ease,padding .25s ease}
+.split .sl{display:inline-block;animation:slash .4s cubic-bezier(.3,1.4,.5,1) both}
+.trn .tr{animation:drop .35s ease both}
+.gram.on{animation:up .4s cubic-bezier(.2,.7,.2,1) both}
+#duo.two .rcol .gram.on{animation:slideIn .4s cubic-bezier(.2,.7,.2,1) both}
+.menu.open{animation:menuIn .18s ease-out both;transform-origin:top right}
+.an-cl .cl{animation:boxIn .35s ease both}
+.opt{transition:border-color .15s,background .2s,transform .15s}
+.opt:hover{transform:translateY(-2px)}
+.opt:active{transform:translateY(0)}
+button{transition:background .2s,color .2s,border-color .2s,transform .12s}
+button:active{transform:scale(.96)}
+.result{animation:up .4s ease both}
+.al li{animation:up .4s ease both}
+.tools{position:relative;z-index:50}.dd{z-index:60}.menu{z-index:100}
+.qnav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 18px;padding:10px 12px;background:var(--paper);border:1px solid var(--line);border-radius:14px}
+.qnums{display:flex;gap:6px;flex-wrap:wrap;flex:1;justify-content:center}
+.qn{min-width:44px;padding:0;justify-content:center;background:var(--paper);color:var(--ink);border-color:var(--line);border-radius:50%;font:600 16px/1 "Be Vietnam Pro",sans-serif}
+.qn:hover{border-color:var(--ink)}
+.qn[aria-current=true]{background:var(--red);border-color:var(--red);color:#fff}
+.navb{padding:0 16px}
+.navb:disabled{opacity:.4;cursor:default}
+.addb{min-height:44px;padding:0 18px;border-radius:999px;background:var(--red);border-color:var(--red);color:#fff}
+.addb .k{color:#fff}
+.addb:disabled{opacity:.6;cursor:progress}
+.delb{color:var(--red);border-color:color-mix(in srgb,var(--red) 40%,transparent)}
+.upst{display:grid;gap:6px;margin:-8px 0 16px}
+.upst:empty{display:none}
+.upl{font-size:14px;padding:8px 12px;border-radius:8px;background:var(--paper);border:1px solid var(--line)}
+.upl.busy{border-color:var(--accent);color:var(--accent);animation:pulse 1.4s ease-in-out infinite}
+.upl.ok{border-color:var(--ok);color:var(--ok)}
+.upl.err{border-color:var(--red);color:var(--red)}
+@keyframes pulse{50%{opacity:.55}}
+.hl .g,.an-v .v,.an-vm .vm,.an-nm .nm,.an-n .n,.an-p .p,#anal .v,#anal .vm,#anal .nm,#anal .n,#anal .p{display:inline-block;line-height:1.25;padding:.7em 5px 3px;border-radius:6px;vertical-align:baseline}
+.hl .g{border-bottom-width:3px}
+.g .v,.g .vm{padding:0 3px;margin:0 1px;line-height:inherit;vertical-align:baseline}
+.qb+.qb{margin-top:38px;padding-top:26px;border-top:1px dashed var(--line)}
+.qb .q{margin-top:0}
+#qa{margin-top:30px}
+.qres{margin-top:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){.mark{animation:none}.opt{transition:none}}
+@media(max-width:600px){body{font-size:16px}.menu{right:auto;left:0}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1 id="qtitle" hidden></h1>
+<nav class="qnav" aria-label="Chọn câu"><button id="prev" type="button" class="ghost navb" aria-label="Câu trước">‹ Câu trước</button><div class="qnums" id="qnums"></div><button id="next" type="button" class="ghost navb" aria-label="Câu sau">Câu sau ›</button><button id="addimg" type="button" class="addb" hidden><span class="k">＋</span>Thêm ảnh</button><button id="delq" type="button" class="ghost navb delb" hidden>Xóa câu này</button><input id="imgin" type="file" accept="image/*" multiple hidden></nav>
+<div id="upst" class="upst" aria-live="polite"></div>
+
+  <p class="inst" id="inst"></p>
+
+  <div class="tools"><button id="trbtn" type="button" class="ghost" aria-pressed="false"><span class="k">訳</span><span class="lb">Dịch</span></button><button id="split" type="button" class="ghost" aria-pressed="false"><span class="k">区</span><span class="lb">Ngắt câu</span></button><button id="glbtn" type="button" class="ghost" aria-pressed="false" aria-controls="gram"><span class="k">文法</span><span class="lb">Ngữ pháp</span></button><button id="vbtn" type="button" class="ghost" aria-pressed="false" aria-controls="vocab"><span class="k">語彙</span><span class="lb">Từ vựng</span></button><div class="dd"><button id="abtn" type="button" class="ghost" aria-expanded="false" aria-controls="amenu"><span class="k">分析</span>Phân tích <span aria-hidden="true">▾</span></button>
+<div class="menu" id="amenu" role="group" aria-label="Chọn phần cần highlight">
+<label><input type="checkbox" value="nm"><span class="sw nm"></span>Danh từ chính (chủ thể)</label>
+<label><input type="checkbox" value="n"><span class="sw n"></span>Danh từ phụ</label>
+<label><input type="checkbox" value="vm"><span class="sw vm"></span>Động từ chính</label>
+<label><input type="checkbox" value="v"><span class="sw v"></span>Động từ phụ</label>
+<label><input type="checkbox" value="cl"><span class="sw cl"></span>Mệnh đề bổ ngữ</label>
+<label><input type="checkbox" value="p"><span class="sw p"></span>Trợ từ</label>
+<hr>
+<label><input type="checkbox" value="all">Chọn tất cả</label>
+<label><input type="checkbox" value="ex">Giải thích từng câu</label>
+</div></div></div>
+  <div id="duo"><div class="lcol"><section class="passage" id="passage"></section></div><div class="rcol">
+  <section class="gram" id="gram" aria-label="Ngữ pháp trong bài">
+    <h2><span class="jh">文法</span>Ngữ pháp trong bài</h2>
+    <ol id="glist"></ol>
+  </section>
+  <section class="gram" id="anal" aria-label="Phân tích câu">
+    <h2><span class="jh">文の分析</span>Phân tích từng câu nhỏ</h2>
+    <p class="leg"><span class="vm">Động từ chính</span><span class="v">Động từ phụ</span><span class="nm">Danh từ chính</span><span class="n">Danh từ phụ</span><span class="p">Trợ từ</span><span class="cl">Mệnh đề bổ ngữ</span><span class="plain">Ngữ pháp, phó từ: để màu thường</span></p>
+    <ol class="al" id="alist"></ol>
+  </section>
+  <section class="gram" id="vocab" aria-label="Từ vựng trong bài">
+    <h2><span class="jh">語彙</span>Từ vựng trong bài</h2>
+    <table class="vt"><thead><tr><th>Từ</th><th>Cách đọc</th><th>Nghĩa</th></tr></thead><tbody id="vlist"></tbody></table>
+  </section></div></div>
+
+  <div id="qa"></div>
+  <div class="warn" id="warn" role="alert"></div>
+  <div class="bar">
+    <button id="check" type="button">Chấm điểm</button>
+    <button id="reset" type="button" class="ghost">Làm lại</button>
+  </div>
+  <div class="result" id="result" aria-live="polite"></div>
+</main>
+<script type="application/json" id="cfg">{"builtin":true}</script>
+<script type="application/json" id="seed">[{"instruction":"","blocks":[{"letter":false,"sign":"","paras":[[{"tokens":[{"t":"{友|とも}だち","k":"n"},{"t":"の","k":"p"},{"t":"{山下|やました}さん","k":"n"},{"t":"から","k":"p"},{"t":"シーナさん","k":"n"},{"t":"に","k":"p"},{"t":"メール","k":"nm"},{"t":"が","k":"p"},{"t":"{来|き}ました","k":"vm"},{"t":"。"}],"tr":"Shina nhận được email từ bạn là Yamashita."}]]},{"letter":true,"sign":"山下","paras":[[{"tokens":[{"t":"シーナさん","k":"n"}],"tr":"Gửi Shina"}],[{"tokens":[{"t":"こんにちは。","sl":true},{"t":"{山下|やました}","k":"nm"},{"t":"です。","sl":true}],"tr":"Xin chào. Mình là Yamashita đây."},{"tokens":[{"t":"{私|わたし}","k":"nm"},{"t":"は","k":"p"},{"t":"4{月|がつ}{10日|とおか}（{日|にち}）","k":"n"},{"t":"に","k":"p"},{"t":"、","sl":true},{"t":"ふじ{公園|こうえん}","k":"n"},{"t":"の","k":"p"},{"t":"フリーマーケット","k":"n"},{"t":"で","k":"p"},{"t":"{店|みせ}","k":"n"},{"t":"を","k":"p"},{"t":"{出|だ}します","k":"vm"},{"t":"。","sl":true}],"tr":"Ngày 10 tháng 4 (Chủ nhật), mình sẽ mở một gian hàng ở chợ đồ cũ tại công viên Fuji."},{"tokens":[{"t":"フリーマーケット","k":"n"},{"t":"では","k":"p"},{"t":"、","sl":true},{"t":"{自分|じぶん}","k":"n","cs":true},{"t":"が","k":"p"},{"t":"{作|つく}った","k":"v","ce":true},{"t":"{物|もの}","k":"n"},{"t":"や","k":"p"},{"t":"{要|い}ら","k":"v","cs":true},{"t":"ない","ce":true},{"t":"{物|もの}","k":"n"},{"t":"を","k":"p"},{"t":"{売|う}る","k":"vm"},{"t":"ことができます","k":"g","n":1},{"t":"。","sl":true}],"tr":"Ở chợ đồ cũ, mình có thể bán những thứ tự làm hoặc những thứ không cần dùng nữa."},{"tokens":[{"t":"シーナさん","k":"nm"},{"t":"も","k":"p"},{"t":"{一緒|いっしょ}に"},{"t":"{参加|さんか}し","k":"vm"},{"t":"ませんか","k":"g","n":2},{"t":"。","sl":true}],"tr":"Shina cũng tham gia cùng mình nhé?"},{"tokens":[{"t":"シーナさん","k":"n","cs":true},{"t":"が","k":"p"},{"t":"{作|つく}った","k":"v","ce":true},{"t":"{人形|にんぎょう}","k":"n"},{"t":"を","k":"p"},{"t":"、","sl":true},{"t":"{私|わたし}","k":"n"},{"t":"の","k":"p"},{"t":"{店|みせ}","k":"n"},{"t":"で","k":"p"},{"t":"{売|う}る","k":"vm"},{"t":"のはどうですか","k":"g","n":3},{"t":"。","sl":true}],"tr":"Hay là đem búp bê Shina tự làm ra bán ở gian hàng của mình thì sao?"},{"tokens":[{"t":"それから、","sl":true},{"t":"シーナさん","k":"nm"},{"t":"は","k":"p"},{"t":"お{皿|さら}","k":"n"},{"t":"や","k":"p"},{"t":"{服|ふく}","k":"n"},{"t":"など"},{"t":"が","k":"p"},{"t":"{欲|ほ}しい"},{"t":"と","k":"p"},{"t":"{言|い}っ","k":"vm"},{"t":"ていました","k":"g","n":4},{"t":"ね。","sl":true}],"tr":"Còn nữa, Shina từng nói là muốn có đĩa, quần áo… đúng không."},{"tokens":[{"t":"ここ","k":"n"},{"t":"に","k":"p"},{"t":"{来|く}","k":"v"},{"t":"れば","k":"g","n":5},{"t":"、","sl":true},{"t":"いい"},{"t":"{物|もの}","k":"n"},{"t":"が","k":"p"},{"t":"{安|やす}い"},{"t":"{値段|ねだん}","k":"n"},{"t":"で","k":"p"},{"t":"{買|か}える","k":"vm"},{"t":"かもしれません","k":"g","n":6},{"t":"。"}],"tr":"Nếu đến đây, biết đâu bạn có thể mua được đồ tốt với giá rẻ."}],[{"tokens":[{"t":"{都合|つごう}","k":"nm"},{"t":"は","k":"p"},{"t":"いかがですか。","sl":true}],"tr":"Bạn có tiện không?"},{"tokens":[{"t":"お{返事|へんじ}","k":"n"},{"t":"を","k":"p"},{"t":"{待|ま}っ","k":"vm"},{"t":"ています","k":"g","n":4},{"t":"。"}],"tr":"Mình chờ hồi âm của bạn."}]]}],"grammar":[{"pattern":"Vことができる","meaning":"Có thể V. VD: 売ることができます."},{"pattern":"Vませんか","meaning":"Rủ rê, mời: … không? VD: 一緒に参加しませんか."},{"pattern":"Vのはどうですか","meaning":"Đề nghị: làm V thì thế nào? VD: 私の店で売るのはどうですか."},{"pattern":"Vている／ていました","meaning":"Trạng thái, hành động đang tiếp diễn (quá khứ: ていました). VD: 欲しいと言っていました; お返事を待っています."},{"pattern":"Vば","meaning":"Nếu V thì… VD: ここに来れば."},{"pattern":"〜かもしれません","meaning":"Có lẽ, biết đâu. VD: 安い値段で買えるかもしれません."},{"pattern":"Vよう（意向形）と言う","meaning":"Nói là (cùng) làm V, rủ làm V. VD: 何をしようと言っていますか."}],"vocab":[{"word":"友だち","reading":"ともだち","meaning":"bạn bè"},{"word":"メール","reading":"メール","meaning":"email, thư điện tử"},{"word":"来る","reading":"くる","meaning":"đến"},{"word":"店を出す","reading":"みせをだす","meaning":"mở gian hàng"},{"word":"公園","reading":"こうえん","meaning":"công viên"},{"word":"フリーマーケット","reading":"フリーマーケット","meaning":"chợ đồ cũ (flea market)"},{"word":"自分","reading":"じぶん","meaning":"bản thân, tự mình"},{"word":"作る","reading":"つくる","meaning":"làm, chế tạo"},{"word":"物","reading":"もの","meaning":"đồ vật"},{"word":"要る","reading":"いる","meaning":"cần"},{"word":"売る","reading":"うる","meaning":"bán"},{"word":"一緒に","reading":"いっしょに","meaning":"cùng nhau"},{"word":"参加する","reading":"さんかする","meaning":"tham gia"},{"word":"人形","reading":"にんぎょう","meaning":"búp bê"},{"word":"お皿","reading":"おさら","meaning":"cái đĩa"},{"word":"服","reading":"ふく","meaning":"quần áo"},{"word":"欲しい","reading":"ほしい","meaning":"muốn có"},{"word":"言う","reading":"いう","meaning":"nói"},{"word":"値段","reading":"ねだん","meaning":"giá cả"},{"word":"安い","reading":"やすい","meaning":"rẻ"},{"word":"買う","reading":"かう","meaning":"mua"},{"word":"都合","reading":"つごう","meaning":"sự thuận tiện (lịch, thời gian)"},{"word":"いかが","reading":"いかが","meaning":"thế nào (lịch sự)"},{"word":"返事","reading":"へんじ","meaning":"hồi âm, trả lời"},{"word":"待つ","reading":"まつ","meaning":"chờ"}],"analysis":[{"tokens":[{"t":"{友|とも}だち","k":"n"},{"t":"の","k":"p"},{"t":"{山下|やました}さん","k":"n"},{"t":"から","k":"p"},{"t":"シーナさん","k":"n"},{"t":"に","k":"p"},{"t":"メール","k":"nm"},{"t":"が","k":"p"},{"t":"{来|き}ました","k":"vm"},{"t":"。"}],"note":"メール (が) là chủ thể của 来ました. 山下さんから: từ Yamashita (người gửi); シーナさんに: đến Shina (người nhận)."},{"tokens":[{"t":"シーナさん","k":"n"}],"note":"Dòng gửi: Gửi Shina."},{"tokens":[{"t":"こんにちは。"},{"t":"{山下|やました}","k":"nm"},{"t":"です。"}],"note":"Câu chào. Người viết là 山下."},{"tokens":[{"t":"{私|わたし}","k":"nm"},{"t":"は","k":"p"},{"t":"4{月|がつ}{10日|とおか}（{日|にち}）","k":"n"},{"t":"に","k":"p"},{"t":"、"},{"t":"ふじ{公園|こうえん}","k":"n"},{"t":"の","k":"p"},{"t":"フリーマーケット","k":"n"},{"t":"で","k":"p"},{"t":"{店|みせ}","k":"n"},{"t":"を","k":"p"},{"t":"{出|だ}します","k":"vm"},{"t":"。"}],"note":"私 (は) = Yamashita là chủ thể của 店を出します (mở gian hàng). Thời gian: 4月10日(日); nơi: ふじ公園のフリーマーケット."},{"tokens":[{"t":"フリーマーケット","k":"n"},{"t":"では","k":"p"},{"t":"、"},{"t":"{自分|じぶん}","k":"n","cs":true},{"t":"が","k":"p"},{"t":"{作|つく}った","k":"v","ce":true},{"t":"{物|もの}","k":"n"},{"t":"や","k":"p"},{"t":"{要|い}ら","k":"v","cs":true},{"t":"ない","ce":true},{"t":"{物|もの}","k":"n"},{"t":"を","k":"p"},{"t":"{売|う}る","k":"vm"},{"t":"ことができます","k":"g","n":1},{"t":"。"}],"note":"Chủ ngữ ẩn: người tham gia chợ. Mệnh đề 自分が作った bổ nghĩa cho 物; mệnh đề 要らない bổ nghĩa cho 物. Hai loại đồ được bán: đồ tự làm và đồ không cần."},{"tokens":[{"t":"シーナさん","k":"nm"},{"t":"も","k":"p"},{"t":"{一緒|いっしょ}に"},{"t":"{参加|さんか}し","k":"vm"},{"t":"ませんか","k":"g","n":2},{"t":"。"}],"note":"Lời rủ: シーナさんも一緒に参加しませんか — Shina có tham gia cùng không?"},{"tokens":[{"t":"シーナさん","k":"n","cs":true},{"t":"が","k":"p"},{"t":"{作|つく}った","k":"v","ce":true},{"t":"{人形|にんぎょう}","k":"n"},{"t":"を","k":"p"},{"t":"、"},{"t":"{私|わたし}","k":"n"},{"t":"の","k":"p"},{"t":"{店|みせ}","k":"n"},{"t":"で","k":"p"},{"t":"{売|う}る","k":"vm"},{"t":"のはどうですか","k":"g","n":3},{"t":"。"}],"note":"Mệnh đề シーナさんが作った bổ nghĩa cho 人形. 人形を là tân ngữ của 売る; người bán ẩn là Yamashita (ở cửa hàng của mình). 〜のはどうですか: đề nghị. Đây là câu chìa khóa của câu hỏi → đáp án 2."},{"tokens":[{"t":"それから、"},{"t":"シーナさん","k":"nm"},{"t":"は","k":"p"},{"t":"お{皿|さら}","k":"n"},{"t":"や","k":"p"},{"t":"{服|ふく}","k":"n"},{"t":"など"},{"t":"が","k":"p"},{"t":"{欲|ほ}しい"},{"t":"と","k":"p"},{"t":"{言|い}っ","k":"vm"},{"t":"ていました","k":"g","n":4},{"t":"ね。"}],"note":"シーナさん (は) là chủ thể của 言っていました. Nội dung lời nói (と): お皿や服などが欲しい → Shina muốn MUA đĩa, quần áo, không phải bán. Đây là bẫy của đáp án 1."},{"tokens":[{"t":"ここ","k":"n"},{"t":"に","k":"p"},{"t":"{来|く}","k":"v"},{"t":"れば","k":"g","n":5},{"t":"、いい"},{"t":"{物|もの}","k":"n"},{"t":"が","k":"p"},{"t":"{安|やす}い"},{"t":"{値段|ねだん}","k":"n"},{"t":"で","k":"p"},{"t":"{買|か}える","k":"vm"},{"t":"かもしれません","k":"g","n":6},{"t":"。"}],"note":"Chủ ngữ ẩn: Shina. 来れば: nếu đến. いい物が là đối tượng của khả năng 買える (mua được). かもしれません: có lẽ."},{"tokens":[{"t":"{都合|つごう}","k":"nm"},{"t":"は","k":"p"},{"t":"いかがですか。"}],"note":"都合 (は): sự thuận tiện. いかがですか: thế nào (lịch sự)."},{"tokens":[{"t":"お{返事|へんじ}","k":"n"},{"t":"を","k":"p"},{"t":"{待|ま}っ","k":"vm"},{"t":"ています","k":"g","n":4},{"t":"。"}],"note":"Chủ ngữ ẩn: Yamashita. お返事を là tân ngữ của 待っています."}],"questions":[{"title":"","question":{"tokens":[{"t":"{山下|やました}さん","k":"nm"},{"t":"は","k":"p"},{"t":"シーナさん","k":"n"},{"t":"に","k":"p"},{"t":"フリーマーケット","k":"n"},{"t":"で","k":"p"},{"t":"{何|なに}","k":"n"},{"t":"を","k":"p"},{"t":"し","k":"v"},{"t":"ようと","k":"g","n":7},{"t":"{言|い}っ","k":"vm"},{"t":"ています","k":"g","n":4},{"t":"か","k":"p"},{"t":"。"}],"tr":"Yamashita rủ Shina làm gì ở chợ đồ cũ?"},"options":[{"tokens":[{"t":"シーナさん","k":"n","cs":true},{"t":"が","k":"p"},{"t":"{要|い}ら","k":"v"},{"t":"ない","ce":true},{"t":"お{皿|さら}","k":"n"},{"t":"や","k":"p"},{"t":"{服|ふく}","k":"n"},{"t":"を","k":"p"},{"t":"{売|う}ります","k":"vm"},{"t":"。"}],"tr":"Bán đĩa và quần áo mà Shina không cần."},{"tokens":[{"t":"シーナさん","k":"n","cs":true},{"t":"が","k":"p"},{"t":"{作|つく}った","k":"v","ce":true},{"t":"{人形|にんぎょう}","k":"n"},{"t":"を","k":"p"},{"t":"{売|う}ります","k":"vm"},{"t":"。"}],"tr":"Bán búp bê do Shina làm."},{"tokens":[{"t":"{山下|やました}さん","k":"n"},{"t":"の","k":"p"},{"t":"{店|みせ}","k":"n"},{"t":"で","k":"p"},{"t":"{人形|にんぎょう}","k":"n"},{"t":"を","k":"p"},{"t":"{作|つく}ります","k":"vm"},{"t":"。"}],"tr":"Làm búp bê ở gian hàng của Yamashita."},{"tokens":[{"t":"シーナさん","k":"n","cs":true},{"t":"が","k":"p"},{"t":"{要|い}ら","k":"v"},{"t":"ない","ce":true},{"t":"{物|もの}","k":"n"},{"t":"を","k":"p"},{"t":"{欲|ほ}しい","cs":true,"ce":true},{"t":"{人|ひと}","k":"n"},{"t":"に","k":"p"},{"t":"あげます","k":"vm"},{"t":"。"}],"tr":"Tặng những thứ Shina không cần cho người muốn có."}],"answer":1,"explanation":"Đáp án đúng là 2. Email viết: 「シーナさんが作った人形を、私の店で売るのはどうですか」 → Yamashita đề nghị bán búp bê Shina làm ở gian hàng của mình. Đáp án 1 sai (bẫy): お皿や服 là thứ Shina MUỐN MUA (欲しいと言っていました), không phải đồ để bán. Đáp án 3 sai: không phải làm búp bê ở cửa hàng, mà bán búp bê đã làm. Đáp án 4 sai: bài không nói tặng đồ cho ai.","analysis":[{"tokens":[{"t":"{山下|やました}さん","k":"nm"},{"t":"は","k":"p"},{"t":"シーナさん","k":"n"},{"t":"に","k":"p"},{"t":"フリーマーケット","k":"n"},{"t":"で","k":"p"},{"t":"{何|なに}","k":"n"},{"t":"を","k":"p"},{"t":"し","k":"v"},{"t":"ようと","k":"g","n":7},{"t":"{言|い}っ","k":"vm"},{"t":"ています","k":"g","n":4},{"t":"か","k":"p"},{"t":"。"}],"note":"山下さん (は) là chủ thể của 言っています. しようと言う: rủ làm gì. Cần tìm câu đề nghị trong email."},{"tokens":[{"t":"シーナさん","k":"n","cs":true},{"t":"が","k":"p"},{"t":"{作|つく}った","k":"v","ce":true},{"t":"{人形|にんぎょう}","k":"n"},{"t":"を","k":"p"},{"t":"{売|う}ります","k":"vm"},{"t":"。"}],"note":"Mệnh đề シーナさんが作った bổ nghĩa cho 人形 = câu 「シーナさんが作った人形を、私の店で売るのはどうですか」."}],"vocab":[{"word":"何","reading":"なに","meaning":"cái gì"},{"word":"人","reading":"ひと","meaning":"người"},{"word":"あげる","reading":"あげる","meaning":"cho, tặng"}]}]},{"instruction":"","blocks":[{"letter":false,"sign":"","paras":[[{"tokens":[{"t":"{学校|がっこう}","k":"n"},{"t":"の","k":"p"},{"t":"コンピューター{室|しつ}","k":"n"},{"t":"の","k":"p"},{"t":"ドア","k":"n"},{"t":"に","k":"p"},{"t":"、","sl":true},{"t":"{下|した}","k":"n"},{"t":"のような","k":"g","n":1},{"t":"{紙|かみ}","k":"nm"},{"t":"が","k":"p"},{"t":"はっ","k":"vm"},{"t":"てあります","k":"g","n":2},{"t":"。"}],"tr":"Trên cửa phòng máy tính của trường có dán một tờ giấy như dưới đây."}]]},{"letter":true,"sign":"","paras":[[{"tokens":[{"t":"コンピューター{室|しつ}","k":"n","cs":true},{"t":"を","k":"p"},{"t":"{使|つか}う","k":"v","ce":true},{"t":"{人|ひと}","k":"n"},{"t":"へ","k":"p"}],"tr":"Gửi những người sử dụng phòng máy tính"}],[{"tokens":[{"t":"・"},{"t":"{部屋|へや}","k":"n","cs":true},{"t":"が","k":"p"},{"t":"{使|つか}える","k":"v","ce":true},{"t":"{時間|じかん}","k":"nm"},{"t":"は","k":"p"},{"t":"、","sl":true},{"t":"{月曜日|げつようび}","k":"n"},{"t":"から","k":"p"},{"t":"{金曜日|きんようび}","k":"n"},{"t":"は","k":"p"},{"t":"9{時|じ}","k":"n"},{"t":"から","k":"p"},{"t":"21{時|じ}","k":"n"},{"t":"まで","k":"g","n":3},{"t":"です。","sl":true}],"tr":"・Thời gian có thể dùng phòng: từ thứ Hai đến thứ Sáu là từ 9 giờ đến 21 giờ."},{"tokens":[{"t":"{土曜日|どようび}","k":"n"},{"t":"は","k":"p"},{"t":"9{時|じ}","k":"n"},{"t":"から","k":"p"},{"t":"18{時|じ}","k":"n"},{"t":"まで","k":"g","n":3},{"t":"です。","sl":true}],"tr":"Thứ Bảy là từ 9 giờ đến 18 giờ."},{"tokens":[{"t":"{日曜日|にちようび}","k":"n"},{"t":"・"},{"t":"{祝日|しゅくじつ}","k":"n"},{"t":"は","k":"p"},{"t":"{入|はい}","k":"vm"},{"t":"れません","k":"g","n":4},{"t":"。"}],"tr":"Chủ nhật và ngày lễ thì không vào được."}],[{"tokens":[{"t":"・"},{"t":"パソコン","k":"n"},{"t":"か","k":"p"},{"t":"{携帯電話|けいたいでんわ}","k":"n"},{"t":"で","k":"p"},{"t":"パソコン","k":"n","cs":true},{"t":"を","k":"p"},{"t":"{使|つか}う","k":"v","ce":true},{"t":"{日|ひ}にち","k":"n"},{"t":"と","k":"p"},{"t":"{時間|じかん}","k":"n"},{"t":"を","k":"p"},{"t":"{予約|よやく}し","k":"v"},{"t":"てから","k":"g","n":5},{"t":"、","sl":true},{"t":"{利用|りよう}し","k":"vm"},{"t":"てください","k":"g","n":6},{"t":"。"}],"tr":"・Hãy đặt trước ngày và giờ sử dụng máy tính bằng máy tính hoặc điện thoại di động, rồi mới sử dụng."}],[{"tokens":[{"t":"・"},{"t":"{授業|じゅぎょう}","k":"n","cs":true},{"t":"と","k":"p"},{"t":"{関係|かんけい}","k":"n"},{"t":"ない","ce":true},{"t":"もの","k":"n"},{"t":"を","k":"p"},{"t":"{印刷|いんさつ}し","k":"vm"},{"t":"ないでください","k":"g","n":7},{"t":"。"}],"tr":"・Đừng in những thứ không liên quan đến giờ học."}],[{"tokens":[{"t":"・"},{"t":"ここ","k":"n"},{"t":"で","k":"p"},{"t":"ご{飯|はん}","k":"n"},{"t":"を","k":"p"},{"t":"{食|た}べ","k":"v"},{"t":"たり","k":"g","n":8},{"t":"、","sl":true},{"t":"{飲|の}み{物|もの}","k":"n"},{"t":"を","k":"p"},{"t":"{飲|の}ん","k":"v"},{"t":"だり","k":"g","n":8},{"t":"し","k":"vm"},{"t":"ないでください","k":"g","n":7},{"t":"。"}],"tr":"・Đừng ăn cơm hay uống đồ uống ở đây."}],[{"tokens":[{"t":"・"},{"t":"ここ","k":"n"},{"t":"で","k":"p"},{"t":"ゲーム","k":"n"},{"t":"を","k":"p"},{"t":"し","k":"vm"},{"t":"てはいけません","k":"g","n":9},{"t":"。"}],"tr":"・Không được chơi game ở đây."}]]}],"grammar":[{"pattern":"Nのような＋N","meaning":"N giống như… VD: 下のような紙 (tờ giấy như dưới đây)."},{"pattern":"Vてある","meaning":"Trạng thái là kết quả của hành động ai đó đã làm có chủ ý. VD: 紙がはってあります."},{"pattern":"〜から〜まで","meaning":"Từ… đến… VD: 9時から21時まで; 夜8時まで."},{"pattern":"Vれる／られる（可能）","meaning":"Có thể V (thể khả năng). VD: 入れません (không vào được)."},{"pattern":"Vてから","meaning":"Sau khi V rồi mới… VD: 予約してから、利用してください."},{"pattern":"Vてください","meaning":"Hãy V. VD: 利用してください."},{"pattern":"Vないでください","meaning":"Xin đừng V. VD: 印刷しないでください."},{"pattern":"Vたり、Vたりする","meaning":"Liệt kê vài hành động tiêu biểu. VD: 食べたり、飲んだり."},{"pattern":"Vてはいけません","meaning":"Không được V (cấm). VD: ゲームをしてはいけません."},{"pattern":"Vてもいい","meaning":"Được phép V. VD: してもいいこと."},{"pattern":"Nのため（に）","meaning":"Vì N, để N (mục đích). VD: 勉強のため."},{"pattern":"Vていたら","meaning":"Nếu (đang trong trạng thái) V thì… VD: パソコンが空いていたら."},{"pattern":"Nなしで","meaning":"Không có N, mà không N. VD: 予約なしで."},{"pattern":"Vます＋ながら","meaning":"Vừa… vừa… VD: コーヒーを飲みながら."}],"vocab":[{"word":"学校","reading":"がっこう","meaning":"trường học"},{"word":"コンピューター室","reading":"コンピューターしつ","meaning":"phòng máy tính"},{"word":"ドア","reading":"ドア","meaning":"cửa"},{"word":"下","reading":"した","meaning":"dưới"},{"word":"紙","reading":"かみ","meaning":"giấy"},{"word":"はる","reading":"はる","meaning":"dán"},{"word":"使う","reading":"つかう","meaning":"sử dụng"},{"word":"人","reading":"ひと","meaning":"người"},{"word":"部屋","reading":"へや","meaning":"phòng"},{"word":"時間","reading":"じかん","meaning":"thời gian, giờ"},{"word":"月曜日","reading":"げつようび","meaning":"thứ Hai"},{"word":"金曜日","reading":"きんようび","meaning":"thứ Sáu"},{"word":"土曜日","reading":"どようび","meaning":"thứ Bảy"},{"word":"日曜日","reading":"にちようび","meaning":"Chủ nhật"},{"word":"祝日","reading":"しゅくじつ","meaning":"ngày lễ"},{"word":"入る","reading":"はいる","meaning":"vào"},{"word":"パソコン","reading":"パソコン","meaning":"máy tính cá nhân"},{"word":"携帯電話","reading":"けいたいでんわ","meaning":"điện thoại di động"},{"word":"日にち","reading":"ひにち","meaning":"ngày (cụ thể)"},{"word":"予約する","reading":"よやくする","meaning":"đặt trước"},{"word":"利用する","reading":"りようする","meaning":"sử dụng"},{"word":"授業","reading":"じゅぎょう","meaning":"giờ học, tiết học"},{"word":"関係","reading":"かんけい","meaning":"liên quan, quan hệ"},{"word":"印刷する","reading":"いんさつする","meaning":"in"},{"word":"ご飯","reading":"ごはん","meaning":"cơm, bữa ăn"},{"word":"食べる","reading":"たべる","meaning":"ăn"},{"word":"飲み物","reading":"のみもの","meaning":"đồ uống"},{"word":"飲む","reading":"のむ","meaning":"uống"},{"word":"ゲーム","reading":"ゲーム","meaning":"trò chơi, game"}],"analysis":[{"tokens":[{"t":"{学校|がっこう}","k":"n"},{"t":"の","k":"p"},{"t":"コンピューター{室|しつ}","k":"n"},{"t":"の","k":"p"},{"t":"ドア","k":"n"},{"t":"に","k":"p"},{"t":"、"},{"t":"{下|した}","k":"n"},{"t":"のような","k":"g","n":1},{"t":"{紙|かみ}","k":"nm"},{"t":"が","k":"p"},{"t":"はっ","k":"vm"},{"t":"てあります","k":"g","n":2},{"t":"。"}],"note":"紙 (が) là chủ thể của はってあります (đã được dán sẵn — trạng thái). 下のような: như ở dưới. Vị trí: 学校のコンピューター室のドアに."},{"tokens":[{"t":"コンピューター{室|しつ}","k":"n","cs":true},{"t":"を","k":"p"},{"t":"{使|つか}う","k":"v","ce":true},{"t":"{人|ひと}","k":"n"},{"t":"へ","k":"p"}],"note":"Mệnh đề コンピューター室を使う bổ nghĩa cho 人: tờ giấy gửi người dùng phòng."},{"tokens":[{"t":"・"},{"t":"{部屋|へや}","k":"n","cs":true},{"t":"が","k":"p"},{"t":"{使|つか}える","k":"v","ce":true},{"t":"{時間|じかん}","k":"nm"},{"t":"は","k":"p"},{"t":"、"},{"t":"{月曜日|げつようび}","k":"n"},{"t":"から","k":"p"},{"t":"{金曜日|きんようび}","k":"n"},{"t":"は","k":"p"},{"t":"9{時|じ}","k":"n"},{"t":"から","k":"p"},{"t":"21{時|じ}","k":"n"},{"t":"まで","k":"g","n":3},{"t":"です。"}],"note":"Mệnh đề 部屋が使える bổ nghĩa cho 時間. Thứ Hai–thứ Sáu: 9:00–21:00. → Câu hỏi về thứ Hai nên giờ đóng là 21 giờ (9 giờ tối)."},{"tokens":[{"t":"{土曜日|どようび}","k":"n"},{"t":"は","k":"p"},{"t":"9{時|じ}","k":"n"},{"t":"から","k":"p"},{"t":"18{時|じ}","k":"n"},{"t":"まで","k":"g","n":3},{"t":"です。"}],"note":"Thứ Bảy: 9:00–18:00."},{"tokens":[{"t":"{日曜日|にちようび}","k":"n"},{"t":"・"},{"t":"{祝日|しゅくじつ}","k":"n"},{"t":"は","k":"p"},{"t":"{入|はい}","k":"vm"},{"t":"れません","k":"g","n":4},{"t":"。"}],"note":"Chủ nhật, ngày lễ: 入れません (không vào được)."},{"tokens":[{"t":"・"},{"t":"パソコン","k":"n"},{"t":"か","k":"p"},{"t":"{携帯電話|けいたいでんわ}","k":"n"},{"t":"で","k":"p"},{"t":"パソコン","k":"n","cs":true},{"t":"を","k":"p"},{"t":"{使|つか}う","k":"v","ce":true},{"t":"{日|ひ}にち","k":"n"},{"t":"と","k":"p"},{"t":"{時間|じかん}","k":"n"},{"t":"を","k":"p"},{"t":"{予約|よやく}し","k":"v"},{"t":"てから","k":"g","n":5},{"t":"、"},{"t":"{利用|りよう}し","k":"vm"},{"t":"てください","k":"g","n":6},{"t":"。"}],"note":"Chủ ngữ ẩn: người dùng. Mệnh đề パソコンを使う bổ nghĩa cho 日にちと時間. 予約してから利用してください: phải đặt trước rồi mới dùng → loại đáp án 3 (予約なし)."},{"tokens":[{"t":"・"},{"t":"{授業|じゅぎょう}","k":"n","cs":true},{"t":"と","k":"p"},{"t":"{関係|かんけい}","k":"n"},{"t":"ない","ce":true},{"t":"もの","k":"n"},{"t":"を","k":"p"},{"t":"{印刷|いんさつ}し","k":"vm"},{"t":"ないでください","k":"g","n":7},{"t":"。"}],"note":"Mệnh đề 授業と関係ない bổ nghĩa cho もの. Chỉ cấm in thứ KHÔNG liên quan đến giờ học → in bài văn tiếng Nhật (bài cho lớp) thì được → đáp án 1."},{"tokens":[{"t":"・"},{"t":"ここ","k":"n"},{"t":"で","k":"p"},{"t":"ご{飯|はん}","k":"n"},{"t":"を","k":"p"},{"t":"{食|た}べ","k":"v"},{"t":"たり","k":"g","n":8},{"t":"、"},{"t":"{飲|の}み{物|もの}","k":"n"},{"t":"を","k":"p"},{"t":"{飲|の}ん","k":"v"},{"t":"だり","k":"g","n":8},{"t":"し","k":"vm"},{"t":"ないでください","k":"g","n":7},{"t":"。"}],"note":"Vたり、Vたりしないでください: cấm ăn cơm, uống đồ uống → loại đáp án 4 (vừa uống cà phê vừa học)."},{"tokens":[{"t":"・"},{"t":"ここ","k":"n"},{"t":"で","k":"p"},{"t":"ゲーム","k":"n"},{"t":"を","k":"p"},{"t":"し","k":"vm"},{"t":"てはいけません","k":"g","n":9},{"t":"。"}],"note":"てはいけません: cấm chơi game → loại đáp án 2 (dù là game tiếng Nhật để học)."}],"questions":[{"title":"","question":{"tokens":[{"t":"{月曜日|げつようび}","k":"n","cs":true},{"t":"に","k":"p"},{"t":"コンピューター{室|しつ}","k":"n"},{"t":"で","k":"p"},{"t":"し","k":"vm"},{"t":"てもいい","k":"g","ce":true,"n":10},{"t":"こと","k":"nm"},{"t":"は","k":"p"},{"t":"{何|なん}","k":"n"},{"t":"ですか。"}],"tr":"Điều được phép làm ở phòng máy tính vào thứ Hai là gì?"},"options":[{"tokens":[{"t":"{夜|よる}8{時|じ}","k":"n"},{"t":"まで","k":"g","n":3},{"t":"{日本語|にほんご}","k":"n"},{"t":"の","k":"p"},{"t":"{作文|さくぶん}","k":"n"},{"t":"を","k":"p"},{"t":"{書|か}き","k":"v"},{"t":"、"},{"t":"{印刷|いんさつ}します","k":"vm"},{"t":"。"}],"tr":"Viết bài văn tiếng Nhật đến 8 giờ tối rồi in ra."},{"tokens":[{"t":"{勉強|べんきょう}","k":"n"},{"t":"のため","k":"g","n":11},{"t":"、"},{"t":"{夜|よる}9{時|じ}","k":"n"},{"t":"まで","k":"g","n":3},{"t":"{友|とも}だち","k":"n"},{"t":"と","k":"p"},{"t":"{日本語|にほんご}","k":"n"},{"t":"の","k":"p"},{"t":"ゲーム","k":"n"},{"t":"を","k":"p"},{"t":"します","k":"vm"},{"t":"。"}],"tr":"Để học, chơi game tiếng Nhật với bạn đến 9 giờ tối."},{"tokens":[{"t":"パソコン","k":"n"},{"t":"が","k":"p"},{"t":"{空|あ}い","k":"v"},{"t":"ていたら","k":"g","n":12},{"t":"、"},{"t":"{予約|よやく}","k":"n"},{"t":"なしで","k":"g","n":13},{"t":"{夜|よる}7{時|じ}","k":"n"},{"t":"まで","k":"g","n":3},{"t":"{使|つか}います","k":"vm"},{"t":"。"}],"tr":"Nếu máy trống thì dùng đến 7 giờ tối mà không cần đặt trước."},{"tokens":[{"t":"{夜|よる}8{時|じ}{半|はん}","k":"n"},{"t":"まで","k":"g","n":3},{"t":"コーヒー","k":"n"},{"t":"を","k":"p"},{"t":"{飲|の}み","k":"v"},{"t":"ながら","k":"g","n":14},{"t":"{日本語|にほんご}","k":"n"},{"t":"の","k":"p"},{"t":"{勉強|べんきょう}","k":"n"},{"t":"を","k":"p"},{"t":"します","k":"vm"},{"t":"。"}],"tr":"Vừa uống cà phê vừa học tiếng Nhật đến 8 giờ rưỡi tối."}],"answer":0,"explanation":"Đáp án đúng là 1. Thứ Hai phòng mở 「9時から21時まで」, nên 8 giờ tối (20 giờ) vẫn trong giờ; bài văn tiếng Nhật liên quan đến giờ học, không phạm 「授業と関係ないものを印刷しないでください」. Đáp án 2 sai: 「ここでゲームをしてはいけません」 — học cũng không được chơi game. Đáp án 3 sai: phải 「予約してから、利用してください」, không được dùng mà không đặt trước. Đáp án 4 sai: 「飲み物を飲んだりしないでください」 — không được uống cà phê.","analysis":[{"tokens":[{"t":"{月曜日|げつようび}","k":"n","cs":true},{"t":"に","k":"p"},{"t":"コンピューター{室|しつ}","k":"n"},{"t":"で","k":"p"},{"t":"し","k":"vm"},{"t":"てもいい","k":"g","ce":true,"n":10},{"t":"こと","k":"nm"},{"t":"は","k":"p"},{"t":"{何|なん}","k":"n"},{"t":"ですか。"}],"note":"Mệnh đề 月曜日にコンピューター室でしてもいい bổ nghĩa cho こと: việc được phép làm. Cần kiểm tra từng đáp án với 5 quy định."},{"tokens":[{"t":"{夜|よる}8{時|じ}","k":"n"},{"t":"まで","k":"g","n":3},{"t":"{日本語|にほんご}","k":"n"},{"t":"の","k":"p"},{"t":"{作文|さくぶん}","k":"n"},{"t":"を","k":"p"},{"t":"{書|か}き","k":"v"},{"t":"、"},{"t":"{印刷|いんさつ}します","k":"vm"},{"t":"。"}],"note":"8 giờ tối = 20 giờ, trước 21 giờ (thứ Hai) → được. Bài văn tiếng Nhật là bài liên quan giờ học → in được."}],"vocab":[{"word":"夜","reading":"よる","meaning":"buổi tối"},{"word":"日本語","reading":"にほんご","meaning":"tiếng Nhật"},{"word":"作文","reading":"さくぶん","meaning":"bài văn"},{"word":"書く","reading":"かく","meaning":"viết"},{"word":"勉強","reading":"べんきょう","meaning":"việc học"},{"word":"友だち","reading":"ともだち","meaning":"bạn bè"},{"word":"空く","reading":"あく","meaning":"trống"},{"word":"半","reading":"はん","meaning":"rưỡi"},{"word":"コーヒー","reading":"コーヒー","meaning":"cà phê"},{"word":"何","reading":"なん","meaning":"cái gì"}]}]},{"instruction":"","blocks":[{"letter":false,"sign":"","paras":[[{"tokens":[{"t":"{東京|とうきょう}","k":"n"},{"t":"から","k":"p"},{"t":"{電車|でんしゃ}","k":"n"},{"t":"で","k":"p"},{"t":"1{時間|じかん}","k":"n"},{"t":"ぐらい","k":"g","n":1},{"t":"の","k":"p"},{"t":"{所|ところ}","k":"n"},{"t":"に","k":"p"},{"t":"、","sl":true},{"t":"{鎌倉|かまくら}","k":"n","cs":true},{"t":"という","k":"g","ce":true,"n":2},{"t":"{町|まち}","k":"nm"},{"t":"が","k":"p"},{"t":"あります","k":"vm"},{"t":"。","sl":true}],"tr":"Cách Tokyo khoảng 1 tiếng đi tàu điện có một thị trấn tên là Kamakura."},{"tokens":[{"t":"{鎌倉|かまくら}","k":"n"},{"t":"には","k":"p"},{"t":"{高|たか}さ","k":"n"},{"t":"11メートル","k":"n"},{"t":"の","k":"p"},{"t":"{大仏|だいぶつ}","k":"nm"},{"t":"（{注|ちゅう}1）"},{"t":"が","k":"p"},{"t":"あります","k":"vm"},{"t":"。","sl":true}],"tr":"Ở Kamakura có một tượng Đại Phật cao 11 mét."},{"tokens":[{"t":"{大仏|だいぶつ}","k":"n","cs":true},{"t":"が","k":"p"},{"t":"{作|つく}","k":"v"},{"t":"られた","k":"g","ce":true,"n":3},{"t":"とき","k":"n"},{"t":"は","k":"p"},{"t":"{建物|たてもの}","k":"n"},{"t":"の","k":"p"},{"t":"{中|なか}","k":"n"},{"t":"に","k":"p"},{"t":"ありました","k":"vm"},{"t":"が","k":"g","n":4},{"t":"、","sl":true},{"t":"{今|いま}","k":"n"},{"t":"は","k":"p"},{"t":"{建物|たてもの}","k":"nm"},{"t":"が","k":"p"},{"t":"ありません","k":"vm"},{"t":"。","sl":true}],"tr":"Khi tượng Đại Phật được làm ra, nó nằm bên trong một tòa nhà, nhưng bây giờ thì không còn tòa nhà nữa."},{"tokens":[{"t":"どうして"},{"t":"{建物|たてもの}","k":"nm"},{"t":"が","k":"p"},{"t":"なくなっ","k":"vm"},{"t":"たのでしょうか","k":"g","n":5},{"t":"。","sl":true}],"tr":"Tại sao tòa nhà lại không còn nữa?"},{"tokens":[{"t":"{台風|たいふう}","k":"n"},{"t":"で","k":"p"},{"t":"こわれ","k":"v"},{"t":"た、","sl":true},{"t":"{地震|じしん}","k":"n"},{"t":"で","k":"p"},{"t":"こわれ","k":"v"},{"t":"た、","sl":true},{"t":"つなみ","k":"n"},{"t":"（{注|ちゅう}2）"},{"t":"で","k":"p"},{"t":"{流|なが}さ","k":"v"},{"t":"れた","k":"g","n":3},{"t":"など","k":"g","n":6},{"t":"、","sl":true},{"t":"いろいろ"},{"t":"{言|い}わ","k":"vm"},{"t":"れ","k":"g","n":3},{"t":"ています","k":"g","n":7},{"t":"が","k":"g","n":4},{"t":"、","sl":true},{"t":"どれ","k":"nm"},{"t":"も","k":"p"},{"t":"{本当|ほんとう}"},{"t":"かどうか","k":"g","n":8},{"t":"わから","k":"vm"},{"t":"ない"},{"t":"そうです","k":"g","n":9},{"t":"。"}],"tr":"Người ta nói nhiều điều, nào là bị bão phá hỏng, bị động đất phá hỏng, bị sóng thần cuốn trôi…, nhưng nghe nói điều nào cũng không biết có thật hay không."}],[{"tokens":[{"t":"（{注|ちゅう}1）"},{"t":"{大仏|だいぶつ}","k":"n"}],"tr":"(Chú thích 1) 大仏: Great Buddha — Đại Phật"},{"tokens":[{"t":"（{注|ちゅう}2）"},{"t":"つなみ","k":"n"}],"tr":"(Chú thích 2) つなみ: Tsunami — sóng thần"}]]}],"grammar":[{"pattern":"〜ぐらい（くらい）","meaning":"Khoảng, chừng. VD: 1時間ぐらい."},{"pattern":"N1というN2","meaning":"N2 tên là N1. VD: 鎌倉という町."},{"pattern":"Vられる（受身）","meaning":"Thể bị động: được / bị. VD: 作られた; 流された; 言われています."},{"pattern":"〜が、","meaning":"Nhưng (nối hai vế trái ngược). VD: 中にありましたが、今は…; 言われていますが、…."},{"pattern":"〜のでしょうか","meaning":"… nhỉ? Vì sao…? (đặt câu hỏi, mở vấn đề). VD: どうして建物がなくなったのでしょうか."},{"pattern":"〜た、〜た、〜など","meaning":"Liệt kê ví dụ: nào là…, nào là…. VD: こわれた、こわれた、流されたなど."},{"pattern":"Vている","meaning":"Trạng thái, hành động đang tiếp diễn. VD: いろいろ言われています."},{"pattern":"〜かどうか","meaning":"Có … hay không. VD: 本当かどうかわからない."},{"pattern":"〜そうです（伝聞）","meaning":"Nghe nói là… (truyền đạt thông tin). VD: わからないそうです."}],"vocab":[{"word":"東京","reading":"とうきょう","meaning":"Tokyo"},{"word":"電車","reading":"でんしゃ","meaning":"tàu điện"},{"word":"時間","reading":"じかん","meaning":"tiếng, giờ"},{"word":"所","reading":"ところ","meaning":"nơi, chỗ"},{"word":"鎌倉","reading":"かまくら","meaning":"Kamakura (địa danh)"},{"word":"町","reading":"まち","meaning":"thị trấn, thành phố"},{"word":"高さ","reading":"たかさ","meaning":"chiều cao"},{"word":"メートル","reading":"メートル","meaning":"mét"},{"word":"大仏","reading":"だいぶつ","meaning":"(注1) tượng Đại Phật"},{"word":"作る","reading":"つくる","meaning":"làm, tạo ra"},{"word":"建物","reading":"たてもの","meaning":"tòa nhà"},{"word":"中","reading":"なか","meaning":"bên trong"},{"word":"今","reading":"いま","meaning":"bây giờ"},{"word":"なくなる","reading":"なくなる","meaning":"mất đi, không còn"},{"word":"台風","reading":"たいふう","meaning":"bão"},{"word":"こわれる","reading":"こわれる","meaning":"bị hỏng, bị phá"},{"word":"地震","reading":"じしん","meaning":"động đất"},{"word":"つなみ","reading":"つなみ","meaning":"(注2) sóng thần"},{"word":"流す","reading":"ながす","meaning":"cuốn trôi"},{"word":"いろいろ","reading":"いろいろ","meaning":"nhiều thứ, đủ loại"},{"word":"言う","reading":"いう","meaning":"nói"},{"word":"本当","reading":"ほんとう","meaning":"sự thật"},{"word":"わかる","reading":"わかる","meaning":"hiểu, biết"}],"analysis":[{"tokens":[{"t":"{東京|とうきょう}","k":"n"},{"t":"から","k":"p"},{"t":"{電車|でんしゃ}","k":"n"},{"t":"で","k":"p"},{"t":"1{時間|じかん}","k":"n"},{"t":"ぐらい","k":"g","n":1},{"t":"の","k":"p"},{"t":"{所|ところ}","k":"n"},{"t":"に","k":"p"},{"t":"、"},{"t":"{鎌倉|かまくら}","k":"n","cs":true},{"t":"という","k":"g","ce":true,"n":2},{"t":"{町|まち}","k":"nm"},{"t":"が","k":"p"},{"t":"あります","k":"vm"},{"t":"。"}],"note":"町 (が) là chủ thể của あります. Mệnh đề 鎌倉という bổ nghĩa cho 町. 東京から電車で1時間ぐらいの所に: vị trí."},{"tokens":[{"t":"{鎌倉|かまくら}","k":"n"},{"t":"には","k":"p"},{"t":"{高|たか}さ","k":"n"},{"t":"11メートル","k":"n"},{"t":"の","k":"p"},{"t":"{大仏|だいぶつ}","k":"nm"},{"t":"（{注|ちゅう}1）"},{"t":"が","k":"p"},{"t":"あります","k":"vm"},{"t":"。"}],"note":"大仏 (が) là chủ thể của あります. 高さ11メートルの: cao 11 m, bổ nghĩa cho 大仏."},{"tokens":[{"t":"{大仏|だいぶつ}","k":"n","cs":true},{"t":"が","k":"p"},{"t":"{作|つく}","k":"v"},{"t":"られた","k":"g","ce":true,"n":3},{"t":"とき","k":"n"},{"t":"は","k":"p"},{"t":"{建物|たてもの}","k":"n"},{"t":"の","k":"p"},{"t":"{中|なか}","k":"n"},{"t":"に","k":"p"},{"t":"ありました","k":"vm"},{"t":"が","k":"g","n":4},{"t":"、"},{"t":"{今|いま}","k":"n"},{"t":"は","k":"p"},{"t":"{建物|たてもの}","k":"nm"},{"t":"が","k":"p"},{"t":"ありません","k":"vm"},{"t":"。"}],"note":"Mệnh đề 大仏が作られた bổ nghĩa cho とき. Vế 1: chủ ngữ ẩn là 大仏, ありました (đã ở trong tòa nhà). が: nhưng. Vế 2: 建物 (が) là chủ thể của ありません."},{"tokens":[{"t":"どうして"},{"t":"{建物|たてもの}","k":"nm"},{"t":"が","k":"p"},{"t":"なくなっ","k":"vm"},{"t":"たのでしょうか","k":"g","n":5},{"t":"。"}],"note":"Câu hỏi tác giả đặt ra: vì sao tòa nhà biến mất? → chính là nội dung câu hỏi."},{"tokens":[{"t":"{台風|たいふう}","k":"n"},{"t":"で","k":"p"},{"t":"こわれ","k":"v"},{"t":"た、"},{"t":"{地震|じしん}","k":"n"},{"t":"で","k":"p"},{"t":"こわれ","k":"v"},{"t":"た、"},{"t":"つなみ","k":"n"},{"t":"（{注|ちゅう}2）"},{"t":"で","k":"p"},{"t":"{流|なが}さ","k":"v"},{"t":"れた","k":"g","n":3},{"t":"など","k":"g","n":6},{"t":"、いろいろ"},{"t":"{言|い}わ","k":"vm"},{"t":"れ","k":"g","n":3},{"t":"ています","k":"g","n":7},{"t":"が","k":"g","n":4},{"t":"、"},{"t":"どれ","k":"nm"},{"t":"も","k":"p"},{"t":"{本当|ほんとう}"},{"t":"かどうか","k":"g","n":8},{"t":"わから","k":"vm"},{"t":"ない"},{"t":"そうです","k":"g","n":9},{"t":"。"}],"note":"Liệt kê 3 giả thuyết bằng 〜た、〜た、〜など: bão, động đất, sóng thần. 言われていますが: người ta nói, nhưng… Vế chính: どれ (も) = giả thuyết nào cũng 本当かどうかわからない (không biết có thật không); そうです: nghe nói. Phần gạch chân わからない là câu chìa khóa → đáp án 4."}],"questions":[{"title":"","question":{"tokens":[{"t":"{建物|たてもの}","k":"nm"},{"t":"は","k":"p"},{"t":"どうして"},{"t":"ありません","k":"vm"},{"t":"か","k":"p"},{"t":"。"}],"tr":"Tại sao không còn tòa nhà?"},"options":[{"tokens":[{"t":"{初|はじ}め","k":"n"},{"t":"から","k":"p"},{"t":"ありません","k":"vm"},{"t":"でした。"}],"tr":"Ngay từ đầu đã không có."},{"tokens":[{"t":"つなみ","k":"n"},{"t":"で","k":"p"},{"t":"{流|なが}さ","k":"vm"},{"t":"れました","k":"g","n":3},{"t":"。"}],"tr":"Bị sóng thần cuốn trôi."},{"tokens":[{"t":"{地震|じしん}","k":"n"},{"t":"と","k":"p"},{"t":"{台風|たいふう}","k":"n"},{"t":"で","k":"p"},{"t":"こわれました","k":"vm"},{"t":"。"}],"tr":"Bị phá hỏng do động đất và bão."},{"tokens":[{"t":"{原因|げんいん}","k":"nm"},{"t":"は","k":"p"},{"t":"よく"},{"t":"わかり","k":"vm"},{"t":"ません。"}],"tr":"Nguyên nhân thì không rõ."}],"answer":3,"explanation":"Đáp án đúng là 4. Bài viết: 「どれも本当かどうかわからないそうです」 → không giả thuyết nào được xác nhận, nên nguyên nhân không rõ. Đáp án 1 sai: 「大仏が作られたときは建物の中にありました」 → lúc đầu có tòa nhà. Đáp án 2 và 3 sai (bẫy): sóng thần, động đất, bão chỉ là những điều 「いろいろ言われています」 (người ta đồn), chưa biết có thật không.","analysis":[{"tokens":[{"t":"{建物|たてもの}","k":"nm"},{"t":"は","k":"p"},{"t":"どうして"},{"t":"ありません","k":"vm"},{"t":"か","k":"p"},{"t":"。"}],"note":"建物 (は) là chủ đề. Hỏi lý do tòa nhà không còn."},{"tokens":[{"t":"{原因|げんいん}","k":"nm"},{"t":"は","k":"p"},{"t":"よく"},{"t":"わかり","k":"vm"},{"t":"ません。"}],"note":"原因 (は) là chủ đề; よくわかりません = どれも本当かどうかわからない."}],"vocab":[{"word":"初め","reading":"はじめ","meaning":"ban đầu"},{"word":"原因","reading":"げんいん","meaning":"nguyên nhân"},{"word":"よく","reading":"よく","meaning":"rõ, kỹ"}]}]},{"instruction":"もんだい5　{次|つぎ}の{文章|ぶんしょう}を{読|よ}んで、{質問|しつもん}に{答|こた}えてください。{答|こた}えは、1・2・3・4から、いちばんいいものを1つ{選|えら}んでください。","blocks":[{"letter":false,"sign":"","paras":[[{"tokens":[{"t":"{日本|にほん}","k":"n"},{"t":"の","k":"p"},{"t":"{町|まち}","k":"n"},{"t":"には","k":"p"},{"t":"、"},{"t":"ごみ{箱|ばこ}","k":"nm"},{"t":"が","k":"p"},{"t":"ない","k":"vm"},{"t":"。","sl":true}],"tr":"Ở các thành phố Nhật Bản không có thùng rác."},{"tokens":[{"t":"ごみ{箱|ばこ}","k":"nm"},{"t":"が","k":"p"},{"t":"ない","k":"vm"},{"t":"のに","k":"g","n":1},{"t":"、","sl":true},{"t":"{道|みち}","k":"n"},{"t":"に","k":"p"},{"t":"ごみ","k":"nm"},{"t":"が","k":"p"},{"t":"{落|お}ち","k":"vm"},{"t":"ていない","k":"g","n":2},{"t":"のは","k":"g","n":3},{"t":"、","sl":true},{"t":"どうして"},{"t":"だろう","k":"g","n":4},{"t":"。","sl":true}],"tr":"Không có thùng rác, vậy mà trên đường lại không có rác rơi, tại sao vậy nhỉ?"},{"tokens":[{"t":"みんな","k":"nm"},{"t":"は","k":"p"},{"t":"ごみ","k":"n"},{"t":"を","k":"p"},{"t":"どこ","k":"n"},{"t":"に","k":"p"},{"t":"{捨|す}て","k":"vm"},{"t":"ている","k":"g","n":2},{"t":"のだろう","k":"g","n":4},{"t":"。","sl":true}],"tr":"Mọi người vứt rác ở đâu nhỉ?"},{"tokens":[{"t":"{日本人|にほんじん}","k":"n"},{"t":"の","k":"p"},{"t":"{友|とも}だち","k":"nm"},{"t":"に","k":"p"},{"t":"{聞|き}い","k":"v"},{"t":"てみる","k":"g","n":5},{"t":"と","k":"g","n":6},{"t":"、","sl":true},{"t":"「"},{"t":"ごみ","k":"n"},{"t":"は","k":"p"},{"t":"うち","k":"n"},{"t":"へ","k":"p"},{"t":"{持|も}っ","k":"v"},{"t":"て","k":"g","n":7},{"t":"{帰|かえ}る","k":"v"},{"t":"。」"},{"t":"と","k":"p"},{"t":"{言|い}った","k":"vm"},{"t":"。","sl":true}],"tr":"Khi tôi thử hỏi một người bạn Nhật, bạn ấy nói: \"Rác thì mang về nhà.\""},{"tokens":[{"t":"{日本|にほん}","k":"n"},{"t":"の","k":"p"},{"t":"{小学校|しょうがっこう}","k":"nm"},{"t":"では","k":"p"},{"t":"、","sl":true},{"t":"どこか","k":"n","cs":true},{"t":"へ","k":"p"},{"t":"{出|で}かけ","k":"v"},{"t":"た","ce":true},{"t":"とき","k":"n"},{"t":"には","k":"p"},{"t":"、","sl":true},{"t":"{帰|かえ}り","k":"n","cs":true},{"t":"に","k":"p"},{"t":"ごみ","k":"n"},{"t":"を","k":"p"},{"t":"{持|も}っ","k":"v"},{"t":"て","k":"g","n":7},{"t":"{帰|かえ}る","k":"v","ce":true},{"t":"こと","k":"n"},{"t":"を","k":"p"},{"t":"{教|おし}える","k":"vm"},{"t":"そうだ","k":"g","n":8},{"t":"。","sl":true}],"tr":"Nghe nói ở các trường tiểu học Nhật Bản, khi đi đâu đó, các em được dạy là lúc về phải mang rác về."},{"tokens":[{"t":"{子|こ}ども","k":"n"},{"t":"の","k":"p"},{"t":"とき","k":"n"},{"t":"から","k":"p"},{"t":"ごみ","k":"n","cs":true},{"t":"を","k":"p"},{"t":"{持|も}っ","k":"v"},{"t":"て","k":"g","n":7},{"t":"{帰|かえ}る","k":"v","ce":true},{"t":"こと","k":"n"},{"t":"を","k":"p"},{"t":"{教|おし}え","k":"v"},{"t":"られる","k":"g","n":9},{"t":"から","k":"g","n":10},{"t":"、","sl":true},{"t":"{日本|にほん}","k":"n"},{"t":"の","k":"p"},{"t":"{町|まち}","k":"nm"},{"t":"は","k":"p"},{"t":"きれい"},{"t":"なのだ","k":"g","n":11},{"t":"と","k":"p"},{"t":"{思|おも}った","k":"vm"},{"t":"。"}],"tr":"Tôi nghĩ rằng chính vì được dạy mang rác về từ khi còn nhỏ nên các thành phố Nhật Bản mới sạch đẹp như vậy."}]]}],"grammar":[{"pattern":"〜のに","meaning":"Vậy mà, mặc dù (trái với mong đợi). VD: ごみ箱がないのに."},{"pattern":"Vている","meaning":"Trạng thái, hành động đang diễn ra. VD: 落ちていない; 捨てている; 落ちていません."},{"pattern":"〜のは","meaning":"Việc… thì (danh từ hóa làm chủ đề). VD: ごみが落ちていないのは、どうしてだろう."},{"pattern":"〜だろう／のだろう","meaning":"… nhỉ? (tự hỏi). VD: どうしてだろう; どこに捨てているのだろう."},{"pattern":"Vてみる","meaning":"Thử V. VD: 友だちに聞いてみる."},{"pattern":"Vると（発見）","meaning":"Khi V thì (phát hiện ra)… VD: 聞いてみると、…と言った."},{"pattern":"Vて（接続）","meaning":"Nối hai động từ: rồi, mà. VD: 持って帰る (mang về)."},{"pattern":"〜そうだ（伝聞）","meaning":"Nghe nói là… VD: 教えるそうだ."},{"pattern":"Vられる（受身）","meaning":"Thể bị động: được / bị. VD: 教えられる (được dạy)."},{"pattern":"〜から","meaning":"Vì… VD: 教えられるから; 持って帰るから."},{"pattern":"〜（な）のだ","meaning":"Giải thích, kết luận: là vì vậy, chính là… VD: きれいなのだと思った."}],"vocab":[{"word":"次","reading":"つぎ","meaning":"tiếp theo"},{"word":"文章","reading":"ぶんしょう","meaning":"đoạn văn"},{"word":"読む","reading":"よむ","meaning":"đọc"},{"word":"質問","reading":"しつもん","meaning":"câu hỏi"},{"word":"答える","reading":"こたえる","meaning":"trả lời"},{"word":"選ぶ","reading":"えらぶ","meaning":"chọn"},{"word":"日本","reading":"にほん","meaning":"Nhật Bản"},{"word":"町","reading":"まち","meaning":"thành phố, khu phố"},{"word":"ごみ箱","reading":"ごみばこ","meaning":"thùng rác"},{"word":"道","reading":"みち","meaning":"đường"},{"word":"ごみ","reading":"ごみ","meaning":"rác"},{"word":"落ちる","reading":"おちる","meaning":"rơi"},{"word":"捨てる","reading":"すてる","meaning":"vứt"},{"word":"日本人","reading":"にほんじん","meaning":"người Nhật"},{"word":"友だち","reading":"ともだち","meaning":"bạn bè"},{"word":"聞く","reading":"きく","meaning":"hỏi"},{"word":"うち","reading":"うち","meaning":"nhà"},{"word":"持って帰る","reading":"もってかえる","meaning":"mang về"},{"word":"言う","reading":"いう","meaning":"nói"},{"word":"小学校","reading":"しょうがっこう","meaning":"trường tiểu học"},{"word":"出かける","reading":"でかける","meaning":"đi ra ngoài"},{"word":"帰り","reading":"かえり","meaning":"lúc về, đường về"},{"word":"教える","reading":"おしえる","meaning":"dạy"},{"word":"子ども","reading":"こども","meaning":"trẻ em"},{"word":"きれい","reading":"きれい","meaning":"sạch, đẹp"},{"word":"思う","reading":"おもう","meaning":"nghĩ"}],"analysis":[{"tokens":[{"t":"{日本|にほん}","k":"n"},{"t":"の","k":"p"},{"t":"{町|まち}","k":"n"},{"t":"には","k":"p"},{"t":"、"},{"t":"ごみ{箱|ばこ}","k":"nm"},{"t":"が","k":"p"},{"t":"ない","k":"vm"},{"t":"。"}],"note":"ごみ箱 (が) là chủ thể của ない. 日本の町には: ở các thành phố Nhật."},{"tokens":[{"t":"ごみ{箱|ばこ}","k":"nm"},{"t":"が","k":"p"},{"t":"ない","k":"vm"},{"t":"のに","k":"g","n":1},{"t":"、"},{"t":"{道|みち}","k":"n"},{"t":"に","k":"p"},{"t":"ごみ","k":"nm"},{"t":"が","k":"p"},{"t":"{落|お}ち","k":"vm"},{"t":"ていない","k":"g","n":2},{"t":"のは","k":"g","n":3},{"t":"、どうして"},{"t":"だろう","k":"g","n":4},{"t":"。"}],"note":"Vế 1: ごみ箱がない; のに: vậy mà (trái với mong đợi). Vế 2: ごみ (が) là chủ thể của 落ちていない; 〜のは、どうしてだろう: việc… là tại sao? Đây là câu hỏi mà bài viết trả lời → câu hỏi của đề."},{"tokens":[{"t":"みんな","k":"nm"},{"t":"は","k":"p"},{"t":"ごみ","k":"n"},{"t":"を","k":"p"},{"t":"どこ","k":"n"},{"t":"に","k":"p"},{"t":"{捨|す}て","k":"vm"},{"t":"ている","k":"g","n":2},{"t":"のだろう","k":"g","n":4},{"t":"。"}],"note":"みんな (は) là chủ thể của 捨てている. のだろう: tác giả tự hỏi."},{"tokens":[{"t":"{日本人|にほんじん}","k":"n"},{"t":"の","k":"p"},{"t":"{友|とも}だち","k":"nm"},{"t":"に","k":"p"},{"t":"{聞|き}い","k":"v"},{"t":"てみる","k":"g","n":5},{"t":"と","k":"g","n":6},{"t":"、「"},{"t":"ごみ","k":"n"},{"t":"は","k":"p"},{"t":"うち","k":"n"},{"t":"へ","k":"p"},{"t":"{持|も}っ","k":"v"},{"t":"て","k":"g","n":7},{"t":"{帰|かえ}る","k":"v"},{"t":"。」"},{"t":"と","k":"p"},{"t":"{言|い}った","k":"vm"},{"t":"。"}],"note":"Chủ ngữ ẩn của 聞いてみる là tác giả; 友だちに: hỏi người bạn. Câu trả lời trong ngoặc là nội dung của 言った; chủ ngữ ẩn của 言った là người bạn. Phần gạch chân 「ごみはうちへ持って帰る」 là câu chìa khóa → đáp án 2."},{"tokens":[{"t":"{日本|にほん}","k":"n"},{"t":"の","k":"p"},{"t":"{小学校|しょうがっこう}","k":"nm"},{"t":"では","k":"p"},{"t":"、"},{"t":"どこか","k":"n","cs":true},{"t":"へ","k":"p"},{"t":"{出|で}かけ","k":"v"},{"t":"た","ce":true},{"t":"とき","k":"n"},{"t":"には","k":"p"},{"t":"、"},{"t":"{帰|かえ}り","k":"n","cs":true},{"t":"に","k":"p"},{"t":"ごみ","k":"n"},{"t":"を","k":"p"},{"t":"{持|も}っ","k":"v"},{"t":"て","k":"g","n":7},{"t":"{帰|かえ}る","k":"v","ce":true},{"t":"こと","k":"n"},{"t":"を","k":"p"},{"t":"{教|おし}える","k":"vm"},{"t":"そうだ","k":"g","n":8},{"t":"。"}],"note":"小学校 (では) là chủ thể dạy. Mệnh đề どこかへ出かけた bổ nghĩa cho とき; mệnh đề 帰りにごみを持って帰る bổ nghĩa cho こと (tân ngữ của 教える). そうだ: nghe nói."},{"tokens":[{"t":"{子|こ}ども","k":"n"},{"t":"の","k":"p"},{"t":"とき","k":"n"},{"t":"から","k":"p"},{"t":"ごみ","k":"n","cs":true},{"t":"を","k":"p"},{"t":"{持|も}っ","k":"v"},{"t":"て","k":"g","n":7},{"t":"{帰|かえ}る","k":"v","ce":true},{"t":"こと","k":"n"},{"t":"を","k":"p"},{"t":"{教|おし}え","k":"v"},{"t":"られる","k":"g","n":9},{"t":"から","k":"g","n":10},{"t":"、"},{"t":"{日本|にほん}","k":"n"},{"t":"の","k":"p"},{"t":"{町|まち}","k":"nm"},{"t":"は","k":"p"},{"t":"きれい"},{"t":"なのだ","k":"g","n":11},{"t":"と","k":"p"},{"t":"{思|おも}った","k":"vm"},{"t":"。"}],"note":"Chủ ngữ ẩn của 教えられる là người Nhật (được dạy). から: vì. Mệnh đề ごみを持って帰る bổ nghĩa cho こと. 町 (は) きれいなのだ: thành phố sạch là vì thế — kết luận của tác giả, 思った: tôi đã nghĩ."}],"questions":[{"title":"","question":{"tokens":[{"t":"どうして"},{"t":"{道|みち}","k":"n"},{"t":"に","k":"p"},{"t":"ごみ","k":"nm"},{"t":"が","k":"p"},{"t":"{落|お}ち","k":"vm"},{"t":"ていません","k":"g","n":2},{"t":"か","k":"p"},{"t":"。"}],"tr":"Tại sao trên đường không có rác rơi?"},"options":[{"tokens":[{"t":"ごみ{箱|ばこ}","k":"nm"},{"t":"が","k":"p"},{"t":"{町|まち}","k":"n"},{"t":"に","k":"p"},{"t":"ない","k":"vm"},{"t":"から","k":"g","n":10},{"t":"。"}],"tr":"Vì trong thành phố không có thùng rác."},{"tokens":[{"t":"うち","k":"n"},{"t":"へ","k":"p"},{"t":"ごみ","k":"n"},{"t":"を","k":"p"},{"t":"{持|も}っ","k":"v"},{"t":"て","k":"g","n":7},{"t":"{帰|かえ}る","k":"vm"},{"t":"から","k":"g","n":10},{"t":"。"}],"tr":"Vì mang rác về nhà."},{"tokens":[{"t":"ごみ{箱|ばこ}","k":"nm"},{"t":"が","k":"p"},{"t":"{町|まち}","k":"n"},{"t":"に","k":"p"},{"t":"ある","k":"vm"},{"t":"から","k":"g","n":10},{"t":"。"}],"tr":"Vì trong thành phố có thùng rác."},{"tokens":[{"t":"{町|まち}","k":"n"},{"t":"の","k":"p"},{"t":"ごみ{箱|ばこ}","k":"n"},{"t":"に","k":"p"},{"t":"ごみ","k":"n"},{"t":"を","k":"p"},{"t":"{捨|す}てる","k":"vm"},{"t":"から","k":"g","n":10},{"t":"。"}],"tr":"Vì vứt rác vào thùng rác của thành phố."}],"answer":1,"explanation":"Đáp án đúng là 2. Người bạn Nhật trả lời: 「ごみはうちへ持って帰る」, và tác giả kết luận vì được dạy mang rác về từ nhỏ nên thành phố sạch. Đáp án 1 sai (bẫy): 「ごみ箱がないのに」 — không có thùng rác là điều trái ngược, không phải lý do. Đáp án 3 và 4 sai: bài nói 「日本の町には、ごみ箱がない」.","analysis":[{"tokens":[{"t":"どうして"},{"t":"{道|みち}","k":"n"},{"t":"に","k":"p"},{"t":"ごみ","k":"nm"},{"t":"が","k":"p"},{"t":"{落|お}ち","k":"vm"},{"t":"ていません","k":"g","n":2},{"t":"か","k":"p"},{"t":"。"}],"note":"ごみ (が) là chủ thể của 落ちていません. Hỏi lý do (どうして) → tìm câu trả lời của người bạn."},{"tokens":[{"t":"うち","k":"n"},{"t":"へ","k":"p"},{"t":"ごみ","k":"n"},{"t":"を","k":"p"},{"t":"{持|も}っ","k":"v"},{"t":"て","k":"g","n":7},{"t":"{帰|かえ}る","k":"vm"},{"t":"から","k":"g","n":10},{"t":"。"}],"note":"= 「ごみはうちへ持って帰る」 (lời người bạn Nhật)."}],"vocab":[{"word":"ある","reading":"ある","meaning":"có"}]}]}]</script>
+<template id="ti-1"><ruby>次<rt>つぎ</rt></ruby>の<ruby>文章<rt>ぶんしょう</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んで、<ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えてください。<ruby>答<rt>こた</rt></ruby>えは、1・2・3・4からいちばんいいものを1つ<ruby>選<rt>えら</rt></ruby>んでください。</template>
+<template id="tp-1">
+    <p><span class="nm">ホルヘさん</span><span class="p">が</span><span class="n"><ruby>部屋<rt>へや</rt></ruby></span><span class="p">に</span><span class="vm"><ruby>帰<rt>かえ</rt></ruby>る</span><span class="g" data-n="1">と</span>、<i class="sl">/</i><span class="n">ドア</span><span class="p">の</span><span class="n"><ruby>前<rt>まえ</rt></ruby></span><span class="p">に</span><span class="nm"><ruby>袋<rt>ふくろ</rt></ruby></span><span class="p">が</span><span class="vm">かけ</span><span class="g" data-n="2">てありました</span>。<i class="sl">/</i><span class="tr">Khi Jorge về đến phòng thì thấy trước cửa có treo một cái túi.</span><span class="n"><ruby>袋<rt>ふくろ</rt></ruby></span><span class="p">の</span><span class="n"><ruby>中<rt>なか</rt></ruby></span><span class="p">に</span><span class="nm"><ruby>手紙<rt>てがみ</rt></ruby></span><span class="p">が</span><span class="vm"><ruby>入<rt>はい</rt></ruby>っ</span><span class="g" data-n="3">ていました</span>。<span class="tr">Trong túi có một lá thư.</span></p>
+    <div class="letter">
+      <p><span class="n">ホルヘさん</span><span class="p">へ</span><span class="tr">Gửi Jorge</span></p>
+      <p><span class="cl"><span class="n"><ruby>先週<rt>せんしゅう</rt></ruby></span><span class="v"><ruby>借<rt>か</rt></ruby>り</span>た</span><span class="n">DVD</span><span class="p">を</span><span class="v"><ruby>返<rt>かえ</rt></ruby>し</span><span class="g" data-n="4">に<span class="v"><ruby>来<rt>き</rt></ruby></span>ました</span><span class="g" data-n="5">が</span>、<i class="sl">/</i><span class="nm">ホルヘさん</span><span class="p">が</span><span class="vm">いなかった</span><span class="g" data-n="6">ので</span>、<i class="sl">/</i><span class="n"><ruby>袋<rt>ふくろ</rt></ruby></span><span class="p">に</span><span class="v"><ruby>入<rt>い</rt></ruby>れ</span><span class="g" data-n="7">ておきます</span>。<i class="sl">/</i><span class="tr">Mình đến để trả đĩa DVD đã mượn tuần trước, nhưng vì bạn không có nhà nên mình để sẵn vào túi.</span><span class="n">もう1<ruby>枚<rt>まい</rt></ruby></span><span class="p">は</span><span class="g" data-n="8">まだ</span><span class="v"><ruby>見<rt>み</rt></ruby></span><span class="g" data-n="8"><span class="v"><ruby>終<rt>お</rt></ruby>わっ</span>ていない</span><span class="g" data-n="6">ので</span>、<i class="sl">/</i>もう<ruby>少<rt>すこ</rt></ruby>し<span class="v"><ruby>貸<rt>か</rt></ruby>し</span><span class="g" data-n="9">てください</span>。<i class="sl">/</i><span class="tr">Đĩa còn lại mình vẫn chưa xem xong, nên cho mình mượn thêm một thời gian nữa nhé.</span><span class="n">1<ruby>枚<rt>まい</rt></ruby></span><span class="g" data-n="10">だけしか</span><span class="v"><ruby>返<rt>かえ</rt></ruby>さ</span><span class="g" data-n="10">なくて</span>、<i class="sl">/</i>ごめんなさい。<i class="sl">/</i><span class="tr">Xin lỗi vì mình chỉ trả có 1 đĩa thôi.</span><span class="nm">お<ruby>菓子<rt>かし</rt></ruby></span><span class="p">は</span><span class="n">お<ruby>礼<rt>れい</rt></ruby></span>です。<i class="sl">/</i><span class="tr">Bánh kẹo là quà cảm ơn.</span><span class="v"><ruby>食<rt>た</rt></ruby>べ</span><span class="g" data-n="9">てください</span>。<i class="sl">/</i><span class="tr">Bạn ăn nhé.</span>どうもありがとう。<span class="tr">Cảm ơn bạn nhiều.</span></p>
+      <p class="sign">リー</p>
+    </div>
+  </template>
+<template id="tq-1"><span class="n"><ruby>袋<rt>ふくろ</rt></ruby></span><span class="p">の</span><span class="n"><ruby>中<rt>なか</rt></ruby></span><span class="p">に</span><span class="p">は</span><span class="nm"><ruby>何<rt>なに</rt></ruby></span><span class="p">が</span><span class="vm"><ruby>入<rt>はい</rt></ruby>っ</span><span class="g" data-n="3">ていました</span><span class="p">か</span>。<span class="tr">Trong túi có những gì?</span></template>
+<script>
+{
+let O,A;
+const O1=[
+  '<span class="n"><ruby>手紙<rt>てがみ</rt></ruby></span><span class="p">と</span><span class="n">DVD</span><span class="p">が</span><span class="n">1<ruby>枚<rt>まい</rt></ruby></span><span class="tr">Thư và 1 đĩa DVD</span>',
+  '<span class="n"><ruby>手紙<rt>てがみ</rt></ruby></span><span class="p">と</span><span class="n">DVD</span><span class="p">が</span><span class="n">2<ruby>枚<rt>まい</rt></ruby></span><span class="tr">Thư và 2 đĩa DVD</span>',
+  '<span class="n"><ruby>手紙<rt>てがみ</rt></ruby></span><span class="p">と</span><span class="n">DVD</span><span class="p">が</span><span class="n">1<ruby>枚<rt>まい</rt></ruby></span><span class="p">と</span><span class="n">お<ruby>菓子<rt>かし</rt></ruby></span><span class="tr">Thư, 1 đĩa DVD và bánh kẹo</span>',
+  '<span class="n"><ruby>手紙<rt>てがみ</rt></ruby></span><span class="p">と</span><span class="n">DVD</span><span class="p">が</span><span class="n">2<ruby>枚<rt>まい</rt></ruby></span><span class="p">と</span><span class="n">お<ruby>菓子<rt>かし</rt></ruby></span><span class="tr">Thư, 2 đĩa DVD và bánh kẹo</span>'
+];
+const A1=2;
+const G1=[
+  ['V（辞書形）と','Hễ / khi làm V thì (kết quả xảy ra ngay sau đó). 帰ると: khi về đến phòng thì…'],
+  ['Vてあります','Trạng thái còn lại do ai đó đã cố ý làm. かけてありました: (túi) đã được treo sẵn.'],
+  ['Vています','Trạng thái đang tiếp diễn. 入っていました: (thư) đang nằm bên trong.'],
+  ['Vます＋に来る','Đến để làm V. 返しに来ました: đã đến để trả.'],
+  ['〜が、','Nhưng (nối hai vế trái ngược).'],
+  ['〜ので','Vì… nên (nêu lý do, lịch sự). いなかったので: vì anh không có nhà nên…'],
+  ['Vておきます','Làm sẵn V (để chuẩn bị / để nguyên như vậy). 入れておきます: tôi để sẵn vào túi.'],
+  ['まだ Vていない ／ Vます＋終わる','Vẫn chưa làm xong V. 見終わっていない: vẫn chưa xem xong.'],
+  ['Vてください','Hãy làm V (nhờ vả, mời). 貸してください / 食べてください.'],
+  ['〜だけしか Vない ／ Vなくて','Chỉ… mà thôi (nhấn mạnh ít) + thể なくて nêu lý do xin lỗi. 1枚だけしか返さなくて、ごめんなさい: xin lỗi vì chỉ trả có 1 đĩa.']
+];
+const sp=document.getElementById('split'),pas=document.getElementById('passage'),qa=document.getElementById('qa');
+const tg=(c,on)=>[pas,qa].forEach(e=>e.classList.toggle(c,on));
+let st=0;
+const LB=['Ngắt câu','Highlight ngữ pháp','Ẩn ngắt câu'];
+sp.querySelector('.lb').textContent=LB[0];
+sp.addEventListener('click',()=>{
+  st=(st+1)%3;
+  tg('split',st>0);
+  tg('hl',st===2);
+  sp.setAttribute('aria-pressed',st>0);
+  sp.querySelector('.lb').textContent=LB[st];
+});
+const gb=document.getElementById('glbtn'),gr=document.getElementById('gram');
+gb.addEventListener('click',()=>{
+  const on=gr.classList.toggle('on');
+  gb.setAttribute('aria-pressed',on);
+  gb.querySelector('.lb').textContent=on?'Ẩn ngữ pháp':'Ngữ pháp';
+});
+const V1=[
+  ['部屋','へや','phòng'],['帰る','かえる','về (nhà, phòng)'],['ドア','ドア','cửa'],['前','まえ','phía trước'],
+  ['袋','ふくろ','cái túi'],['かける','かける','treo'],['中','なか','bên trong'],['手紙','てがみ','lá thư'],
+  ['入る','はいる','vào; nằm bên trong'],['先週','せんしゅう','tuần trước'],['借りる','かりる','mượn'],
+  ['返す','かえす','trả lại'],['来る','くる','đến'],['いる','いる','có mặt, ở (người)'],['入れる','いれる','cho vào, bỏ vào'],
+  ['もう1枚','もういちまい','thêm 1 tấm / 1 đĩa nữa'],['〜枚','〜まい','đơn vị đếm vật mỏng (đĩa, giấy)'],
+  ['まだ','まだ','vẫn (chưa)'],['見終わる','みおわる','xem xong'],['もう少し','もうすこし','thêm một chút'],
+  ['貸す','かす','cho mượn'],['だけ','だけ','chỉ'],['ごめんなさい','ごめんなさい','xin lỗi'],
+  ['お菓子','おかし','bánh kẹo'],['お礼','おれい','lời / quà cảm ơn'],['食べる','たべる','ăn'],
+  ['どうもありがとう','どうもありがとう','cảm ơn nhiều'],['何','なに','cái gì'],['〜と〜','〜と〜','… và … (nối danh từ)']
+];
+const t=(c,s)=>`<span class="${c}">${s}</span>`,V_=s=>t('v',s),N_=s=>t('n',s),M_=s=>t('nm',s),W_=s=>t('vm',s),P_=s=>t('p',s),C_=s=>t('cl',s);
+const AN1=[
+ [M_('ホルヘさん')+P_('が')+N_('部屋')+P_('に')+W_('帰る')+'と、',
+  'Chủ ngữ <b>ホルヘさん</b> (が) thực hiện động từ <b>帰る</b> (về). <b>部屋に</b>: に chỉ nơi đến của 帰る. Cả cụm là mệnh đề 〜と (khi… thì), bổ nghĩa cho sự việc ở câu sau: <b>かけてありました</b>.'],
+ [N_('ドア')+P_('の')+N_('前')+P_('に')+M_('袋')+P_('が')+W_('かけ')+'てありました。',
+  '<b>ドアの前</b>: の nối hai danh từ, ドア bổ nghĩa cho 前 (phía trước cửa). <b>前に</b> chỉ vị trí của động từ <b>かける</b> (treo). <b>袋が</b> là vật đang ở trạng thái được treo. Với mẫu てある, đối tượng dùng が thay cho を. <em>Người treo bị ẩn (là Lee).</em>'],
+ [N_('袋')+P_('の')+N_('中')+P_('に')+M_('手紙')+P_('が')+W_('入っ')+'ていました。',
+  '<b>袋の中</b>: 袋 bổ nghĩa cho 中 (bên trong túi). <b>中に</b> chỉ nơi chốn của động từ <b>入る</b>. <b>手紙が</b> là chủ thể của 入る (lá thư nằm bên trong).'],
+ [N_('ホルヘさん')+P_('へ'),
+  '<b>へ</b> chỉ hướng / người nhận: “Gửi Jorge”.'],
+ [C_(N_('先週')+V_('借り')+'た')+N_('DVD')+P_('を')+V_('返し')+'に'+V_('来')+'ました'+'が、',
+  'Mệnh đề bổ ngữ <b>先週借りた</b> (khung tím, nghĩa là đã mượn tuần trước) bổ nghĩa cho danh từ <b>DVD</b> ngay sau nó. 先週 bổ nghĩa thời gian cho 借りる. <b>DVDを</b> là tân ngữ của <b>返す</b> (trả). <b>返しに</b> chỉ mục đích của động từ <b>来る</b> (đến để trả). <em>Chủ ngữ ẩn: tôi (Lee).</em> が nối sang vế trái ngược ở câu sau.'],
+ [M_('ホルヘさん')+P_('が')+W_('いなかった')+'ので、',
+  'Chủ ngữ <b>ホルヘさん</b> (が) đi với động từ <b>いる</b> ở thể phủ định quá khứ (đã không có ở đó). Mệnh đề này + ので là lý do cho <b>入れておきます</b>.'],
+ [N_('袋')+P_('に')+V_('入れ')+'ておきます。',
+  '<b>袋に</b>: に chỉ nơi cho vào của động từ <b>入れる</b>. <em>Tân ngữ ẩn: DVD (を bị lược). Chủ ngữ ẩn: tôi.</em> ておきます: để sẵn ở đó.'],
+ [N_('もう1枚')+P_('は')+'まだ'+V_('見終わっ')+'ていないので、',
+  '<b>もう1枚</b> (đĩa còn lại) được nêu làm chủ đề bằng は, thực chất là đối tượng của động từ <b>見終わる</b> (xem xong). を đã được thay bằng は. まだ〜ていない: vẫn chưa. Mệnh đề này + ので là lý do cho <b>貸してください</b>.'],
+ ['もう少し'+V_('貸し')+'てください。',
+  'Phó từ <b>もう少し</b> bổ nghĩa cho động từ <b>貸す</b> (cho mượn thêm chút nữa). <em>Tân ngữ ẩn: もう1枚. Người được nhờ: ホルヘさん.</em>'],
+ [N_('1枚')+'だけしか'+V_('返さ')+'なくて、',
+  '<b>1枚</b> là đối tượng của động từ <b>返す</b>. だけしか〜ない: chỉ có… mà thôi. Mệnh đề này với なくて nêu lý do cho <b>ごめんなさい</b>.'],
+ ['ごめんなさい。',
+  'Câu xin lỗi cố định, là vế chính mà mệnh đề phía trước bổ nghĩa vào.'],
+ [M_('お菓子')+P_('は')+N_('お礼')+'です。',
+  '<b>お菓子</b> là chủ đề (は). Mẫu “A は B です”: bánh kẹo <b>là</b> quà cảm ơn.'],
+ [V_('食べ')+'てください。',
+  'Động từ <b>食べる</b> + てください (mời ăn). <em>Tân ngữ ẩn: お菓子.</em>'],
+ ['どうもありがとう。',
+  'Câu cảm ơn cố định.'],
+ ['問い：'+N_('袋')+P_('の')+N_('中')+P_('に')+P_('は')+M_('何')+P_('が')+W_('入っ')+'ていました'+P_('か')+'。',
+  '<b>袋の中</b>: 袋 bổ nghĩa cho 中 (bên trong túi). <b>には</b> = に (chỉ nơi chốn) + は (nhấn mạnh chủ đề). <b>何</b> là chủ thể của động từ chính <b>入る</b>: “cái gì đã nằm trong đó”. <b>か</b> là trợ từ cuối câu để hỏi.'],
+ ['答え：'+N_('手紙')+P_('と')+N_('DVD')+P_('が')+N_('1枚')+P_('と')+N_('お菓子'),
+  '<b>と</b> nối các danh từ (và). <b>DVDが1枚</b>: số lượng 1枚 đứng sau が, bổ sung số lượng cho DVD. Câu trả lời lược bỏ động từ 入っていました vì đã có trong câu hỏi.']
+];
+const ab=document.getElementById('abtn'),as=document.getElementById('anal'),am=document.getElementById('amenu');
+const kinds=['nm','n','vm','v','cl','p'],box=v=>am.querySelector(`input[value="${v}"]`);
+ab.addEventListener('click',e=>{e.stopPropagation();const o=am.classList.toggle('open');ab.setAttribute('aria-expanded',o);});
+document.addEventListener('click',e=>{if(!e.target.closest('.dd')){am.classList.remove('open');ab.setAttribute('aria-expanded',false);}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){am.classList.remove('open');ab.setAttribute('aria-expanded',false);}});
+const sync=()=>{
+  kinds.forEach(k=>tg('an-'+k,box(k).checked));
+  box('all').checked=kinds.every(k=>box(k).checked);
+  const ex=box('ex').checked;as.classList.toggle('on',ex);
+  ab.classList.toggle('act',kinds.some(k=>box(k).checked)||ex);
+};
+am.addEventListener('change',e=>{
+  if(e.target.value==='all')kinds.forEach(k=>box(k).checked=e.target.checked);
+  sync();
+  if(e.target.value==='ex'&&e.target.checked)as.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+const vb=document.getElementById('vbtn'),vs=document.getElementById('vocab');
+vb.addEventListener('click',()=>{
+  const on=vs.classList.toggle('on');
+  vb.setAttribute('aria-pressed',on);
+  vb.querySelector('.lb').textContent=on?'Ẩn từ vựng':'Từ vựng';
+});
+const warn=document.getElementById('warn'),res=document.getElementById('result');
+qa.addEventListener('change',e=>{const b=e.target.closest('.qb');if(b){const w=b.querySelector('.warn');if(w)w.textContent='';}});
+const escH=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const QS=[
+  {title:'もんだい1',ti:'ti-1',tp:'tp-1',G:G1,V:V1,AN:AN1,qs:[{num:'',tq:'tq-1',O:O1,A:A1,ex:`Lee mượn 2 đĩa DVD nhưng chỉ trả 1 đĩa, vì đĩa còn lại chưa xem xong (もう1枚はまだ見終わっていない). Lee còn để bánh kẹo làm quà cảm ơn (お菓子はお礼です). Vậy trong túi có: thư, 1 đĩa DVD và bánh kẹo.`}]}
+];
+let cur=0,Q=QS[0];
+const qn=document.getElementById('qnums'),pv=document.getElementById('prev'),nx=document.getElementById('next');
+const delb=document.getElementById('delq');let canEdit=false,delArm=false,dbh=null;
+const buildNav=()=>{qn.innerHTML=QS.map((_,i)=>`<button type="button" class="qn" data-i="${i}" aria-label="Câu ${i+1}">${i+1}</button>`).join('');};
+buildNav();
+const render=i=>{
+  cur=Math.max(0,Math.min(QS.length-1,i));Q=QS[cur];
+  
+  document.getElementById('inst').innerHTML=Q.ti?document.getElementById(Q.ti).innerHTML:(Q.instHTML||'');
+  document.getElementById('inst').hidden=!(Q.ti||Q.instHTML);
+  pas.innerHTML=Q.tp?document.getElementById(Q.tp).innerHTML:Q.pHTML;
+  pas.hidden=!Q.tp&&!Q.pHTML;
+  delb.hidden=!(Q.id&&canEdit);delb.textContent='Xóa câu này';delArm=false;
+  document.getElementById('glist').innerHTML=Q.G.map(g=>`<li><b>${g[0]}</b>: ${g[1]}</li>`).join('');
+  document.getElementById('vlist').innerHTML=Q.V.map(v=>`<tr><td>${v[0]}</td><td>${v[1]}</td><td>${v[2]}</td></tr>`).join('');
+  document.getElementById('alist').innerHTML=Q.AN.map(a=>`<li><div class="jp">${a[0]}</div><p class="vn">${a[1]}</p></li>`).join('');
+  qa.innerHTML=Q.qs.map((q,i)=>`<div class="qb"><p class="q"><span class="box">問い${q.num?' '+escH(q.num):''}</span><span>${q.tq?document.getElementById(q.tq).innerHTML:q.qHTML}</span></p><ul class="opts">${q.O.map((o,j)=>`<li><label class="opt" id="o${i}_${j}"><input type="radio" name="q${i}" value="${j}"><span class="num">${j+1}</span><span>${o}</span></label></li>`).join('')}</ul><div class="warn" role="alert"></div><div class="result qres"></div></div>`).join('');
+  warn.textContent='';res.style.display='none';res.innerHTML='';
+  qn.querySelectorAll('.qn').forEach((b,k)=>{if(k===cur)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');});
+  pv.disabled=cur===0;nx.disabled=cur===QS.length-1;
+  if(location.hash!=='#cau-'+(cur+1))try{history.replaceState(null,'','#cau-'+(cur+1));}catch(e){}
+};
+qn.addEventListener('click',e=>{const b=e.target.closest('.qn');if(b){render(+b.dataset.i);window.scrollTo({top:0,behavior:'smooth'});}});
+pv.addEventListener('click',()=>{render(cur-1);window.scrollTo({top:0,behavior:'smooth'});});
+nx.addEventListener('click',()=>{render(cur+1);window.scrollTo({top:0,behavior:'smooth'});});
+const fromHash=()=>{const m=location.hash.match(/^#cau-(\d+)$/);return m?+m[1]-1:0;};
+window.addEventListener('hashchange',()=>{const k=fromHash();if(k!==cur)render(k);});
+const startIdx=fromHash();render(startIdx);
+
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rb=s=>esc(s).replace(/\{([^|{}]+)\|([^{}]+)\}/g,'<ruby>$1<rt>$2</rt></ruby>');
+const KC={n:'n',nm:'nm',v:'v',vm:'vm',p:'p',g:'g'};
+const arr=x=>Array.isArray(x)?x:[];
+const tok=(t,noSl)=>{if(!t||typeof t!=='object')return '';const c=KC[t.k];let o=rb(t.t);
+  if(c)o=`<span class="${c}"${c==='g'&&+t.n?` data-n="${Math.round(+t.n)}"`:''}>${o}</span>`;
+  if(t.cs)o='<span class="cl">'+o;if(t.ce)o+='</span>';if(t.sl&&!noSl)o+='<i class="sl">/</i>';return o;};
+const fixCl=html=>{const a=(html.match(/<span class="cl">/g)||[]).length,b=(html.match(/<\/span>/g)||[]).length,c=(html.match(/<span/g)||[]).length;return html+'</span>'.repeat(Math.max(0,c-b));};
+const sen=(s,noSl)=>{s=s||{};return fixCl(arr(s.tokens).map(t=>tok(t,noSl)).join(''))+(s.tr?`<span class="tr">${esc(s.tr)}</span>`:'');};
+const qPart=q=>{q=q||{};const O=arr(q.options).map(o=>sen(o,true));let A=Math.round(+q.answer);if(!(A>=0&&A<O.length))A=0;
+  return {num:String(q.number||q.title||''),qHTML:sen(q.question,true),O,A,ex:esc(q.explanation)};};
+const toQ=(d,id)=>{d=d||{};const blocks=arr(d.blocks);
+  const pHTML=blocks.map(b=>{const ps=arr(b&&b.paras).map(pa=>`<p>${arr(pa).map(s=>sen(s)).join('')}</p>`).join('');
+    return b&&b.letter?`<div class="letter">${ps}${b.sign?`<p class="sign">${esc(b.sign)}</p>`:''}</div>`:ps;}).join('');
+  const multi=Array.isArray(d.questions)&&d.questions.length;
+  const qsrc=multi?d.questions:[d];
+  let an=arr(d.analysis),vo=arr(d.vocab);
+  if(multi)qsrc.forEach(q=>{an=an.concat(arr(q&&q.analysis));vo=vo.concat(arr(q&&q.vocab));});
+  const seen=new Set();vo=vo.filter(v=>{const k=v&&v.word;if(seen.has(k))return false;seen.add(k);return true;});
+  return {id,title:String(d.title||''),instHTML:d.instruction?rb(d.instruction):'',pHTML,
+    G:arr(d.grammar).map(g=>[esc(g&&g.pattern),esc(g&&g.meaning)]),
+    V:vo.map(v=>[esc(v&&v.word),esc(v&&v.reading),esc(v&&v.meaning)]),
+    AN:an.map(a=>[fixCl(arr(a&&a.tokens).map(t=>tok(t,true)).join('')),esc(a&&a.note)]),
+    qs:qsrc.map(qPart).filter(q=>q.O.length)};};
+const PROMPT=`You are an experienced Japanese teacher for Vietnamese learners. The image shows a Japanese test (JLPT style): a reading passage and one or more numbered questions with answer choices. Transcribe it exactly and analyse it.
+Return ONLY JSON: {"pages":[P,...]}. One P per passage; all questions that share that passage go in the same P. A question without a passage is its own P with "blocks": []. If the image has no Japanese question, return {"pages":[]}.
+P = {"title": heading as printed (or ""), "instruction": the instruction line as printed with furigana markup (or ""), "blocks": [B,...] the passage in order, "grammar": [{"pattern": e.g. "Vておきます", "meaning": Vietnamese meaning + the example from the text}] for every grammar pattern in the passage, questions and options, "vocab": [{"word","reading" (hiragana),"meaning" (Vietnamese)}] for every content word, "analysis": [{"tokens":[T,...],"note": Vietnamese note}] one item per chunk of the passage between split marks, "questions": [Q,...] in printed order}
+Q = {"number": the printed question number or "", "question": S, "options": [S,...] answer choices in order without their numbers, "answer": 0-based index of the correct option — decide it yourself by reading, ignore any pen marks, "explanation": Vietnamese explanation of why that answer is right and the others are wrong, citing the text, "analysis": [{"tokens":[T,...],"note":...}] one item for the question and one for the correct option}
+B = {"letter": true if this block is printed inside a box (letter, memo, notice, boxed text), "paras": [[S,...],...] paragraphs of sentences (a label like "A" or a greeting line like 〜さんへ is its own S), "sign": signature or source line, or ""}
+S = {"tokens":[T,...], "tr": natural Vietnamese translation of this sentence}
+T = {"t": surface text, with furigana for EVERY kanji written as {漢字|かな}, e.g. "{帰|かえ}る", "{部屋|へや}", "k": one of "nm","n","vm","v","p","g","x", "n": for k "g" the 1-based number of its pattern in this P's "grammar", "cs": true if a noun-modifying clause starts at this token, "ce": true if that clause ends after this token, "sl": true to draw a split mark after this token}
+Token rules:
+- Split finely so grammar endings are separate tokens from stems: {帰|かえ}る + と; かけ + てありました; {入|はい}っ + ていました; {返|かえ}し + に{来|き}ました + が.
+- "nm": the main noun of a sentence chunk = the subject/actor doing the main action or holding the main state. "n": all other nouns (place, time, object, quantity, names not acting). "vm": the verb whose subject is that nm. "v": other verbs (stem only). "p": particles が を に へ で と(and) の は も か から まで etc. "g": grammar pattern parts (conjunctive と/が/ので/から/のに, て-form patterns ている/てある/ておく/てください, なくて, だけしか…ない, ～に来る, etc.). "x": everything else (punctuation 、。, adverbs, set phrases like ごめんなさい).
+- "cs"/"ce" ONLY for clauses that modify a following noun (e.g. 先週{借|か}りた before DVD). Never mark other clauses.
+- "sl": after a 、 or 。 that closes a chunk, and right after a grammar pattern that ends a chunk. Never after a particle or a noun. Not after the last token of a paragraph.
+- The same grammar pattern always has the same "n".
+Write all Vietnamese naturally and accurately.`;
+const addData=(d,id)=>{d=d||{};if(Array.isArray(d.pages))d.pages.forEach(pg=>{const q=toQ(pg,id);if(q.qs.length)QS.push(q);});else{const q=toQ(d,id);if(q.qs.length)QS.push(q);}};
+try{const c=JSON.parse((document.getElementById('cfg')||{}).textContent||'{}');if(c.builtin===false)QS.length=0;}catch(e){}
+try{arr(JSON.parse(document.getElementById('seed').textContent)).forEach(d=>addData(d,null));buildNav();render(startIdx);}catch(e){}
+let sampleFn=null;
+const upst=document.getElementById('upst'),addb=document.getElementById('addimg'),imgin=document.getElementById('imgin');
+const say=(msg,cls)=>{const d=document.createElement('div');d.className='upl'+(cls?' '+cls:'');d.textContent=msg;upst.appendChild(d);return d;};
+const shrink=async f=>{try{const bm=await createImageBitmap(f);const s=Math.min(1,1800/Math.max(bm.width,bm.height));
+  if(s===1&&f.size<3e6&&/jpe?g|png|webp/.test(f.type))return f;
+  const c=document.createElement('canvas');c.width=Math.round(bm.width*s);c.height=Math.round(bm.height*s);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);
+  return await new Promise(r=>c.toBlob(b=>r(b||f),'image/jpeg',.9));}catch(e){return f;}};
+addb.addEventListener('click',()=>imgin.click());
+imgin.addEventListener('change',async()=>{
+  const files=[...imgin.files];imgin.value='';if(!files.length||!sampleFn)return;
+  addb.disabled=true;upst.textContent='';let firstNew=-1;
+  for(let k=0;k<files.length;k++){
+    const f=files[k];const line=say(`Ảnh ${k+1}/${files.length} (${f.name}): đang đọc và phân tích…`,'busy');
+    try{
+      const blob=await shrink(f);
+      const out=await sampleFn.json(PROMPT,{images:[blob],modelTier:'complex'});
+      const pages=arr(out&&out.pages).length?arr(out.pages):arr(out&&out.questions);
+      let made=0;
+      for(const d of pages){
+        const q=toQ(d,null);if(!q.qs.length)continue;
+        if(dbh){try{const ref=await dbh.collection('questions').add({createdAt:Date.now(),src:String(f.name).slice(0,200),data:d});q.id=ref.id;}
+          catch(e){say(e&&e.code==='quota_exceeded'?'Bộ nhớ của trang đã đầy, bài mới chưa được lưu.':'Chưa lưu được bài này, bài sẽ mất khi tải lại trang.','err');}}
+        QS.push(q);made++;if(firstNew<0)firstNew=QS.length-1;
+      }
+      if(!made){line.textContent=`Ảnh ${k+1}: không tìm thấy câu hỏi tiếng Nhật.`;line.className='upl err';continue;}
+      buildNav();render(cur);
+      line.textContent=`Ảnh ${k+1}: đã tạo ${made} bài.`;line.className='upl ok';
+    }catch(e){
+      line.className='upl err';
+      line.textContent=e&&e.code==='not_granted'?`Ảnh ${k+1}: bạn chưa cho phép trang dùng Claude.`:e&&e.code==='rate_limited'?`Ảnh ${k+1}: đang bị giới hạn lượt, hãy thử lại sau ít phút.`:`Ảnh ${k+1}: không phân tích được. Hãy thử ảnh rõ hơn.`;
+      if(e&&(e.code==='not_granted'||e.code==='rate_limited'))break;
+    }
+  }
+  addb.disabled=false;if(firstNew>=0){render(firstNew);window.scrollTo({top:0,behavior:'smooth'});}
+});
+delb.addEventListener('click',async()=>{
+  if(!Q.id||!dbh)return;
+  if(!delArm){delArm=true;delb.textContent='Bấm lần nữa để xóa';setTimeout(()=>{if(delArm){delArm=false;delb.textContent='Xóa câu này';}},4000);return;}
+  delArm=false;delb.disabled=true;
+  try{await dbh.doc('questions/'+Q.id).delete();QS.splice(cur,1);buildNav();render(Math.min(cur,QS.length-1));}
+  catch(e){say('Không xóa được câu này.','err');}
+  delb.disabled=false;
+});
+(async()=>{
+  try{const s=await claude.use('sample');if(s){let ok=true;try{const l=await s.limits();ok=!!(l&&l.images);}catch(e){}if(ok){sampleFn=s;addb.hidden=false;}}}catch(e){}
+  try{const u=await claude.use('user');if(u){try{canEdit=!!(await u.canEdit());}catch(e){canEdit=true;}}}catch(e){}
+  try{dbh=await claude.use('db');}catch(e){dbh=null;}
+  if(!dbh)return;
+  const tm=setTimeout(()=>say('Chưa tải được các câu đã tạo, hãy thử mở lại trang sau.','err'),10000);
+  try{const snap=await dbh.collection('questions').orderBy('createdAt').get();clearTimeout(tm);
+    snap.docs.forEach(doc=>{const v=doc.data();if(v&&v.data)addData(v.data,doc.id);});
+    if(snap.size){buildNav();render(startIdx);}else render(cur);
+  }catch(e){clearTimeout(tm);}
+})();
+const duo=document.getElementById('duo'),mainEl=document.querySelector('main');
+const lay=()=>{const two=!!duo.querySelector('.rcol .gram.on');duo.classList.toggle('two',two);mainEl.classList.toggle('wide',two);};
+const layObs=new MutationObserver(lay);
+duo.querySelectorAll('.rcol .gram').forEach(s=>layObs.observe(s,{attributes:true,attributeFilter:['class']}));
+const trb=document.getElementById('trbtn');
+trb.addEventListener('click',()=>{const on=!pas.classList.contains('trn');tg('trn',on);trb.setAttribute('aria-pressed',on);trb.querySelector('.lb').textContent=on?'Ẩn bản dịch':'Dịch';});
+const blocksQ=()=>[...qa.querySelectorAll('.qb')];
+document.getElementById('check').addEventListener('click',()=>{
+  const bs=blocksQ();let miss=false;
+  bs.forEach((b,i)=>{if(!b.querySelector(`input[name=q${i}]:checked`)){b.querySelector('.warn').textContent='Hãy chọn một đáp án cho câu này.';miss=true;}});
+  if(miss){warn.textContent=bs.length>1?'Bạn chưa trả lời hết các câu.':'';return;}
+  warn.textContent='';let ok=0;
+  bs.forEach((b,i)=>{const q=Q.qs[i];const v=+b.querySelector(`input[name=q${i}]:checked`).value;
+    b.querySelectorAll('.opt').forEach(o=>o.className='opt');
+    document.getElementById(`o${i}_${q.A}`).classList.add('ok');
+    if(v!==q.A)document.getElementById(`o${i}_${v}`).classList.add('bad');else ok++;
+    const r=b.querySelector('.qres');
+    r.innerHTML=(v===q.A?'<span class="mark">◯</span><b>Chính xác!</b>':`<span class="mark">✕</span><b>Chưa đúng.</b> Đáp án đúng là ${q.A+1}.`)+(q.ex?'<br>'+q.ex:'');
+    r.style.display='block';});
+  if(bs.length>1){res.innerHTML=`<b>Kết quả: đúng ${ok}/${bs.length} câu.</b>`;res.style.display='block';}
+});
+document.getElementById('reset').addEventListener('click',()=>{
+  blocksQ().forEach(b=>{b.querySelectorAll('input').forEach(r=>r.checked=false);b.querySelectorAll('.opt').forEach(o=>o.className='opt');b.querySelector('.warn').textContent='';const r=b.querySelector('.qres');r.style.display='none';r.innerHTML='';});
+  warn.textContent='';res.style.display='none';res.innerHTML='';
+});
+}
+</script>
+</body>
+</html>
